@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
 
 import { shortlinks } from "@/configs";
 
@@ -21,7 +21,8 @@ interface ShortlinkRouteProps {
 /**
  * ### Shortlink 리다이렉트
  *
- * 등록된 Shortlink 이동을 기록한 뒤 대상 URL로 리다이렉트합니다.
+ * 등록된 Shortlink를 대상 URL로 리다이렉트합니다.
+ * 이동 기록은 방문자가 기다리지 않도록 응답을 보낸 뒤에 전송합니다.
  * 등록되지 않은 프로퍼티는 루트 경로로 리다이렉트합니다.
  *
  * @param request 요청 객체입니다.
@@ -38,7 +39,9 @@ export async function GET(request: NextRequest, props: ShortlinkRouteProps): Pro
   const storedDeviceId = request.cookies.get(deviceIdCookie)?.value;
   const deviceId = storedDeviceId ?? crypto.randomUUID();
 
-  await trackShortlinkEvent(deviceId, shortlink, destination, request.headers.get("referer"));
+  const referrer = request.headers.get("referer");
+
+  after(() => trackShortlinkEvent(deviceId, shortlink, destination, referrer));
 
   const response = NextResponse.redirect(destination, permanentRedirectStatus);
 
