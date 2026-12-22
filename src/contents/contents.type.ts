@@ -16,7 +16,11 @@ import { z } from "zod";
  * @zod
  */
 export const ContentStyle = z.object({
-  backgrounds: z.string().array().optional(),
+  backgrounds: z
+    .string()
+    .regex(/^#[0-9a-f]{6}$/i)
+    .array()
+    .optional(),
 });
 export type ContentStyle = z.infer<typeof ContentStyle>;
 // #endregion 스타일 타입 정의

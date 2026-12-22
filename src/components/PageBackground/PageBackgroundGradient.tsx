@@ -9,9 +9,14 @@
 
 import { useEffect, useState } from "react";
 
+import * as stylex from "@stylexjs/stylex";
+
 import type { GradientProps } from "@/elements/Gradient/Gradient.type";
 
 type GradientComponent = React.ComponentType<GradientProps>;
+
+// 배경에 적용할 블러 값(px)입니다. 캔버스를 불러오기 전후에 같은 값을 사용합니다.
+const BLUR = 60;
 
 type IdleWindow = Window & {
   /**
@@ -37,7 +42,7 @@ type IdleWindow = Window & {
  * @param props {@link GradientProps}
  * @component
  */
-const PageBackgroundGradient = (props: GradientProps) => {
+const PageBackgroundGradient = ({ colors }: Pick<GradientProps, "colors">) => {
   const [Gradient, setGradient] = useState<GradientComponent | null>(null);
 
   useEffect(scheduleGradientLoad, []);
@@ -76,9 +81,27 @@ const PageBackgroundGradient = (props: GradientProps) => {
     };
   }
 
-  if (!Gradient) return null;
+  // 캔버스를 불러오기 전에는 배경의 CSS 그라데이션을 흐리게 보여줍니다.
+  if (!Gradient) return <div {...stylex.props(styles.blur)}></div>;
 
-  return <Gradient {...props} />;
+  return <Gradient colors={colors} blur={BLUR} style={styles.gradient} />;
 };
+
+const styles = stylex.create({
+  gradient: {
+    display: "block",
+    width: "100vw",
+    height: "100vh",
+  },
+  blur: {
+    position: "absolute",
+    display: "block",
+    top: 0,
+    left: 0,
+    width: "100vw",
+    height: "100vh",
+    backdropFilter: `blur(${BLUR}px)`,
+  },
+});
 
 export default PageBackgroundGradient;

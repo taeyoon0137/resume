@@ -6,3 +6,4 @@
  */
 
 export { default as Particle } from "./Particle";
+export type { ParticleField } from "./Particle.type";

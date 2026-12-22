@@ -23,8 +23,7 @@ import type { PageBackgroundProps } from "./PageBackground.type";
 const PageBackground = ({ style, ...props }: PageBackgroundProps) => {
   return (
     <div aria-hidden="true" {...stylex.props(styles.container(content.style.backgrounds), style)} {...props}>
-      <PageBackgroundGradient colors={content.style.backgrounds} style={styles.gradient} />
-      <div {...stylex.props(styles.blur)}></div>
+      <PageBackgroundGradient colors={content.style.backgrounds} />
     </div>
   );
 };
@@ -45,22 +44,6 @@ const styles = stylex.create({
     `,
     zIndex: -1,
   }),
-  gradient: {
-    display: "block",
-    top: 0,
-    left: 0,
-    width: "100vw",
-    height: "100vh",
-  },
-  blur: {
-    position: "absolute",
-    display: "block",
-    top: 0,
-    left: 0,
-    width: "100vw",
-    height: "100vh",
-    backdropFilter: "blur(60px)",
-  },
 });
 
 export default PageBackground;
