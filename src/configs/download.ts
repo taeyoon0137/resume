@@ -16,9 +16,17 @@ interface DownloadLink {
   /**
    * ### 원본 파일 경로
    *
-   * `src/files`에 있는 다운로드 원본 파일의 경로입니다.
+   * `public` 아래에 있는 다운로드 원본 파일의 경로입니다.
+   * 배포 환경에서 그대로 주소가 되므로 영문 소문자와 숫자로 적습니다.
    */
   filePath: string;
+
+  /**
+   * ### 다운로드 파일명
+   *
+   * 파일을 저장할 때 사용하는 이름으로, 버전 표기가 포함됩니다.
+   */
+  fileName: string;
 
   /**
    * ### 오픈 그래프
@@ -80,15 +88,18 @@ const visualPortfolioOpenGraph = {
  */
 export const regularDownloadLinks: Record<string, DownloadLink> = {
   "/download/portfolio": {
-    filePath: "src/files/Portfolio – Taeyoon Lee 2026_20260610.pdf",
+    filePath: "/files/portfolio_20260610.pdf",
+    fileName: "Portfolio – Taeyoon Lee 2026_20260610.pdf",
     openGraph: portfolioOpenGraph,
   },
   "/download/portfolio-product": {
-    filePath: "src/files/Portfolio – Taeyoon Lee 2026_20260610.pdf",
+    filePath: "/files/portfolio_20260610.pdf",
+    fileName: "Portfolio – Taeyoon Lee 2026_20260610.pdf",
     openGraph: portfolioOpenGraph,
   },
   "/download/portfolio-visual": {
-    filePath: "src/files/Visual Portfolio – Taeyoon Lee 2026_20260713.pdf",
+    filePath: "/files/visual-portfolio_20260713.pdf",
+    fileName: "Visual Portfolio – Taeyoon Lee 2026_20260713.pdf",
     openGraph: visualPortfolioOpenGraph,
   },
 };
@@ -100,15 +111,18 @@ export const regularDownloadLinks: Record<string, DownloadLink> = {
  */
 export const specificDownloadLinks: Record<string, DownloadLink> = {
   "/download/portfolio/20260610": {
-    filePath: "src/files/Portfolio – Taeyoon Lee 2026_20260610.pdf",
+    filePath: "/files/portfolio_20260610.pdf",
+    fileName: "Portfolio – Taeyoon Lee 2026_20260610.pdf",
     openGraph: portfolioOpenGraph,
   },
   "/download/portfolio-product/20260610": {
-    filePath: "src/files/Portfolio – Taeyoon Lee 2026_20260610.pdf",
+    filePath: "/files/portfolio_20260610.pdf",
+    fileName: "Portfolio – Taeyoon Lee 2026_20260610.pdf",
     openGraph: portfolioOpenGraph,
   },
   "/download/portfolio-visual/20260713": {
-    filePath: "src/files/Visual Portfolio – Taeyoon Lee 2026_20260713.pdf",
+    filePath: "/files/visual-portfolio_20260713.pdf",
+    fileName: "Visual Portfolio – Taeyoon Lee 2026_20260713.pdf",
     openGraph: visualPortfolioOpenGraph,
   },
 };

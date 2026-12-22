@@ -5,12 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-
 import { simpleDownloadLinks } from "@/configs";
 import { Portfolio } from "@/screens";
-import { isOpenGraphBot, usesDestinationOpenGraph } from "@/utils";
+import { usesDestinationOpenGraph } from "@/utils";
 
 import type { Metadata } from "next";
 
@@ -33,16 +30,11 @@ export const metadata: Metadata = createPortfolioMetadata(
  *
  * 빠른 포트폴리오 다운로드 URL의 페이지입니다.
  * 다운로드를 시작하고 메인 페이지로 이동합니다.
+ * 링크 프리뷰 봇의 요청은 `next.config.mjs`의 redirects 설정에 따라 대상 URL로 리다이렉트합니다.
  *
  * @page
  */
-const PortfolioPage = async () => {
-  if (usesDestinationOpenGraph(portfolioLink.openGraph)) {
-    const userAgent = (await headers()).get("user-agent");
-
-    if (isOpenGraphBot(userAgent)) redirect(portfolioLink.destination);
-  }
-
+const PortfolioPage = () => {
   return <Portfolio.Download />;
 };
 

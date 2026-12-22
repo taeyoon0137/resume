@@ -9,6 +9,8 @@ import { openGraphImage, siteDescription, siteTitle, siteUrl } from "./createPag
 
 import type { Metadata } from "next";
 
+import { OPEN_GRAPH_BOT_PATTERN } from "@/constants/openGraph";
+
 /**
  * ### 오픈그래프 설정
  *
@@ -37,9 +39,6 @@ interface ResolvedOpenGraph {
   title: string;
   description: string;
 }
-
-const botUserAgentPattern =
-  /applebot|baiduspider|bingbot|bot|crawl|daum|discordbot|duckduckbot|facebookexternalhit|facebot|google-inspectiontool|googlebot|googleother|kakaotalk|line|linkedinbot|naver|preview|slackbot|slurp|spider|telegrambot|twitterbot|whatsapp|yeti|yandexbot/i;
 
 /**
  * ### 오픈그래프 설정 해석
@@ -153,7 +152,7 @@ export function usesDestinationOpenGraph(openGraph?: OpenGraphConfig): openGraph
  * @returns 링크 프리뷰 봇 여부입니다.
  */
 export function isOpenGraphBot(userAgent: string | null): boolean {
-  return botUserAgentPattern.test(userAgent ?? "");
+  return OPEN_GRAPH_BOT_PATTERN.test(userAgent ?? "");
 }
 
 /**

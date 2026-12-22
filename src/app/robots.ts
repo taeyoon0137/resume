@@ -20,7 +20,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       allow: "/",
-      disallow: ["/portfolio", "/download/portfolio", "/dev"],
+      disallow: ["/portfolio", "/download/portfolio", "/files", "/dev"],
       userAgent: "*",
     },
     sitemap: `${siteUrl}/sitemap.xml`,

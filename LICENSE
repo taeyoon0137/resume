@@ -32,7 +32,7 @@ and remains the exclusive property of Taeyoon Lee. All rights reserved.
 - Resume content defined in `src/contents/content.data.ts`
   (text, career history, project descriptions, and similar data)
 - Images and icons in `src/assets/` and `public/`
-- Portfolio documents in `downloads/`
+- Portfolio documents in `public/files/`
 - Hero, favicon, and other artwork in `resources/`
 
 You may fork this repository and use the source code as a template for your

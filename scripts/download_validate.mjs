@@ -23,11 +23,11 @@ const { regularDownloadLinks, specificDownloadLinks } = await import(downloadCon
 const downloadFilePaths = [
   ...new Set([...Object.values(regularDownloadLinks), ...Object.values(specificDownloadLinks)].map((link) => link.filePath)),
 ];
-const invalidDownloadFilePaths = downloadFilePaths.filter((filePath) => !filePath.startsWith("src/files/"));
-const missingDownloadFilePaths = downloadFilePaths.filter((filePath) => !existsSync(resolve(filePath)));
+const invalidDownloadFilePaths = downloadFilePaths.filter((filePath) => !filePath.startsWith("/files/"));
+const missingDownloadFilePaths = downloadFilePaths.filter((filePath) => !existsSync(resolve("public", `.${filePath}`)));
 
 if (invalidDownloadFilePaths.length > 0) {
-  throw new Error(`다운로드 원본 경로는 src/files에 있어야 합니다: ${invalidDownloadFilePaths.join(", ")}`);
+  throw new Error(`다운로드 원본 경로는 /files/로 시작해야 합니다: ${invalidDownloadFilePaths.join(", ")}`);
 }
 
 if (missingDownloadFilePaths.length > 0) {

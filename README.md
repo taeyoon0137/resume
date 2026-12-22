@@ -114,7 +114,7 @@ resume
 │   ├── styles/                 # StyleX 변수와 전역 CSS
 │   └── assets/                 # 코드에서 import하는 이미지와 아이콘
 ├── public/                     # 브라우저에서 직접 제공되는 정적 파일
-├── downloads/                  # 포트폴리오 PDF 등 다운로드 제공 파일
+│   └── files/                  # 포트폴리오 PDF 등 다운로드 제공 파일
 ├── resources/
 │   ├── README.preset.md        # README 생성 원본
 │   ├── readme-hero.preset.svg  # README 히어로 SVG 원본
@@ -139,7 +139,7 @@ resume
 ## 📄 라이선스
 
 - 이 저장소의 소스 코드는 [MIT 라이선스](./LICENSE)로 배포됩니다.
-- `src/contents/content.data.ts`의 이력서 콘텐츠, `src/assets/`와 `public/`의 이미지, `downloads/`의 포트폴리오 문서, `resources/`의 히어로·파비콘 원본은 MIT 라이선스 대상이 아니며 모든 권리가 저작권자에게 있습니다.
+- `src/contents/content.data.ts`의 이력서 콘텐츠, `src/assets/`와 `public/`의 이미지, `public/files/`의 포트폴리오 문서, `resources/`의 히어로·파비콘 원본은 MIT 라이선스 대상이 아니며 모든 권리가 저작권자에게 있습니다.
 - 포크하여 템플릿으로 사용할 때는 위 콘텐츠를 본인의 콘텐츠로 교체해야 합니다.
 
 <a id="노트"></a>
