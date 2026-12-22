@@ -59,6 +59,7 @@ export interface ProjectItemProps extends Props<HTMLDivElement, "children" | "su
    * ### 프로젝트 썸네일
    *
    * 프로젝트 썸네일 이미지입니다.
+   * 테마별로 다른 이미지를 표시하려면 `{ light, dark }` 형태로 전달합니다.
    */
   thumbnail?: any;
 

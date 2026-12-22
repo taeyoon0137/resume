@@ -17,6 +17,7 @@ import { cleanText } from "@/utils";
 
 import { colors } from "../../styles/variable/colors.stylex";
 import { spaces } from "../../styles/variable/spaces.stylex";
+import { visibilities } from "../../styles/variable/visibilities.stylex";
 
 import type { ProjectItemProps } from "./ProjectItem.type";
 
@@ -82,6 +83,25 @@ const ProjectItem = ({
     );
   }
 
+  /**
+   * 썸네일 이미지를 렌더링합니다.
+   *
+   * @param image - 썸네일 이미지
+   * @param style - 테마에 따라 이미지를 표시하거나 숨기는 스타일
+   * @returns 썸네일 이미지
+   */
+  function renderThumbnail(image: any, style?: stylex.StyleXStyles): React.ReactNode {
+    return (
+      <Image
+        src={image}
+        alt={title}
+        fill
+        sizes="(max-width: 640px) 100vw, (max-width: 980px) 200px, 240px"
+        {...stylex.props(styles.thumbnailImage, style)}
+      />
+    );
+  }
+
   return (
     <article {...stylex.props(styles.container)}>
       <div {...stylex.props(styles.info)}>
@@ -141,13 +161,15 @@ const ProjectItem = ({
       {/* 썸네일 */}
       {thumbnail && (
         <figure {...stylex.props(styles.thumbnail)}>
-          <Image
-            src={thumbnail}
-            alt={title}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 980px) 200px, 240px"
-            {...stylex.props(styles.thumbnailImage)}
-          />
+          {/* 테마를 바꾸거나 인쇄할 때 빈칸이 생기지 않도록 visibility로 숨긴 이미지도 미리 로드합니다. */}
+          {thumbnail.dark ? (
+            <>
+              {renderThumbnail(thumbnail.light, styles.lightOnly)}
+              {renderThumbnail(thumbnail.dark, styles.darkOnly)}
+            </>
+          ) : (
+            renderThumbnail(thumbnail)
+          )}
         </figure>
       )}
     </article>
@@ -262,6 +284,12 @@ const styles = stylex.create({
   },
   thumbnailImage: {
     objectFit: "cover",
+  },
+  lightOnly: {
+    visibility: visibilities.light,
+  },
+  darkOnly: {
+    visibility: visibilities.dark,
   },
 });
 

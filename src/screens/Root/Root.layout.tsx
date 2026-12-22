@@ -19,6 +19,7 @@ import { IsModalOpenContext, ModalContext, ThemeContext } from "@/contexts";
 import { siteTitle, siteUrl } from "@/utils";
 
 import { colors, darkTheme, lightTheme } from "../../styles/variable/colors.stylex";
+import { darkVisibility, lightVisibility } from "../../styles/variable/visibilities.stylex";
 
 import type { RootLayoutProps } from "./Root.type";
 import type { ResolvedThemeMode, ThemeMode } from "@/contexts";
@@ -237,8 +238,8 @@ const RootLayout = ({ modal, children }: RootLayoutProps) => {
       // 서버가 그린 system 기준 속성과의 차이는 무시합니다.
       suppressHydrationWarning
       {...stylex.props(
-        themeMode === "light" && lightTheme,
-        themeMode === "dark" && darkTheme,
+        themeMode === "light" && [lightTheme, lightVisibility],
+        themeMode === "dark" && [darkTheme, darkVisibility],
         resolvedThemeMode === "dark" ? styles.darkColorScheme : styles.lightColorScheme,
       )}
     >
@@ -304,8 +305,8 @@ function getInitialThemeMode(): ThemeMode {
  */
 function createThemeInitializerScript(): string {
   const classNames = JSON.stringify({
-    light: stylex.props(lightTheme).className ?? "",
-    dark: stylex.props(darkTheme).className ?? "",
+    light: stylex.props(lightTheme, lightVisibility).className ?? "",
+    dark: stylex.props(darkTheme, darkVisibility).className ?? "",
     lightScheme: stylex.props(styles.lightColorScheme).className ?? "",
     darkScheme: stylex.props(styles.darkColorScheme).className ?? "",
   });
