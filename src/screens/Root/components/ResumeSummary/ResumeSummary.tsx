@@ -115,8 +115,7 @@ function renderAwards() {
         <SummaryItem
           title={
             <>
-              <Text style={styles.award}>{award.award} </Text>
-              <Text style={styles.award}>{award.prize}</Text>
+              <Text style={styles.award}>{award.award}</Text> <Text style={styles.award}>{award.prize}</Text>
             </>
           }
           info={award.organization}
