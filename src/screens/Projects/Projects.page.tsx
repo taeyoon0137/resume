@@ -11,7 +11,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 
 import * as stylex from "@stylexjs/stylex";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 
 import { PageFooter, PageHeader, PageSheet, ProjectItem } from "@/components";
 import { Separator, Text, TextInput } from "@/elements";
@@ -56,6 +56,13 @@ const SUB_KEYWORDS = Object.entries({
   클로드: "Claude",
 });
 
+// 소속이 없는 프로젝트는 '개인 프로젝트'로 표시합니다.
+// 소속 객체를 매번 새로 만들면 모든 프로젝트가 다시 렌더링되므로 같은 객체를 재사용합니다.
+const PERSONAL_ORGANIZATION = { name: "개인 프로젝트" };
+
+// 검색어를 URL에 반영하기 전에 입력이 멈추기를 기다리는 시간입니다.
+const URL_UPDATE_DELAY_MS = 250;
+
 /**
  * ### ProjectsPage
  *
@@ -68,11 +75,14 @@ const SUB_KEYWORDS = Object.entries({
  */
 const ProjectsPage = (_props: ProjectsPageProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
-  const router = useRouter();
   const searchParams = useSearchParams();
   const liveContent = useLiveContent();
   const [keyword, setKeyword] = useState(searchParams.get("keyword") ?? "");
-  const projects = useMemo(getProjects, [keyword, liveContent]);
+  const urlKeywordRef = useRef(keyword);
+  const urlTimeoutRef = useRef<number>(undefined);
+  const cleanKeyword = cleanText(keyword);
+  const searchTargets = useMemo(getSearchTargets, [liveContent]);
+  const projects = useMemo(getProjects, [cleanKeyword, searchTargets]);
   const subKeyword = useMemo(getSubKeyword, [keyword]);
 
   // 페이지가 로드되었을 때, 포커스 여부가 전달되면 검색창에 포커스를 줍니다.
@@ -80,6 +90,9 @@ const ProjectsPage = (_props: ProjectsPageProps) => {
 
   // URL에서 검색 파라미터를 수신합니다.
   useEffect(receiveSearchParam, [searchParams]);
+
+  // 페이지를 벗어나면 검색어를 URL에 반영하기 위해 설정한 타이머를 취소합니다.
+  useEffect(() => () => window.clearTimeout(urlTimeoutRef.current), []);
 
   /**
    * 페이지가 로드되었을 때, search param에 focus가 있다면 검색창에 포커스를 줍니다.
@@ -95,17 +108,48 @@ const ProjectsPage = (_props: ProjectsPageProps) => {
       params.delete("focus");
 
       // 변경된 파라미터를 사용해 URL을 업데이트
-      // History를 남기지 않기 위해 replace를 사용합니다.
-      router.replace(`?${params.toString()}`);
+      replaceSearchParams(params);
     }
   }
 
   /**
    * URL에서 검색 파라미터를 수신합니다.
+   * URL에서 읽은 검색어가 마지막으로 반영한 검색어와 같으면, 그사이 입력한 글자가 지워지지 않도록 무시합니다.
    */
   function receiveSearchParam(): void {
-    const keyword = searchParams.get("keyword");
-    setKeyword(keyword ?? "");
+    // 입력한 검색어가 searchParams에 늦게 반영될 수 있어 현재 URL에서 검색어를 직접 읽습니다.
+    const keyword = new URLSearchParams(window.location.search).get("keyword") ?? "";
+    if (keyword === urlKeywordRef.current) return;
+
+    window.clearTimeout(urlTimeoutRef.current);
+    urlKeywordRef.current = keyword;
+    setKeyword(keyword);
+  }
+
+  /**
+   * URL의 검색 파라미터를 바꿉니다.
+   * 서버에서 새로 받아올 내용이 없으므로 라우터를 거치지 않고, 방문 기록을 추가하지 않도록 현재 기록의 URL만 바꿉니다.
+   *
+   * @param params 새로운 검색 파라미터입니다.
+   */
+  function replaceSearchParams(params: URLSearchParams): void {
+    window.history.replaceState(null, "", `?${params.toString()}`);
+  }
+
+  /**
+   * 프로젝트별로 검색에 사용할 텍스트를 미리 정제해 반환합니다.
+   * 검색 대상은 프로젝트 이름, 소속, 역할, 기술 스택입니다.
+   *
+   * @returns 각 프로젝트와 해당 프로젝트의 검색용 텍스트를 묶은 목록
+   */
+  function getSearchTargets() {
+    return [...liveContent.projects, ...liveContent.sideProjects].map((project) => ({
+      project,
+      // 정제한 검색어에는 줄바꿈이 없으므로, 항목을 줄바꿈으로 구분하면 서로 다른 항목에 걸쳐 검색되지 않습니다.
+      text: [project.title, project.organization?.name ?? "", project.role ?? "", ...(project.techStacks ?? [])]
+        .map(cleanText)
+        .join("\n"),
+    }));
   }
 
   /**
@@ -115,28 +159,17 @@ const ProjectsPage = (_props: ProjectsPageProps) => {
    * @returns 프로젝트 목록
    */
   function getProjects() {
-    return [...liveContent.projects, ...liveContent.sideProjects].filter((project) => {
-      // 검색어가 없으면 모든 프로젝트를 반환합니다.
-      if (!keyword) return true;
+    return searchTargets.filter(({ text }) => text.includes(cleanKeyword)).map(({ project }) => project);
+  }
 
-      // 검색어를 정제합니다.
-      const cleanKeyword = cleanText(keyword);
-
-      // 프로젝트 이름에서 검색
-      if (cleanText(project.title).includes(cleanKeyword)) return true;
-
-      // 조직에서 검색
-      if (project.organization && cleanText(project.organization.name).includes(cleanKeyword)) return true;
-
-      // 프로젝트 기술에서 검색
-      if (project.techStacks?.some((techStack) => cleanText(techStack).includes(cleanKeyword))) return true;
-
-      // 역할에서 검색
-      if (project.role && cleanText(project.role).includes(cleanKeyword)) return true;
-
-      // 어떤 조건에도 일치하지 않으면 제외합니다.
-      return false;
-    });
+  /**
+   * 검색어를 포함하는 기술 스택이 있는지 확인합니다.
+   *
+   * @param techStacks 확인할 기술 스택입니다.
+   * @returns 검색어를 포함하는 기술 스택이 있는지 여부
+   */
+  function hasSearchedTechStack(techStacks: string[] | undefined): boolean {
+    return !!techStacks?.some((techStack) => cleanText(techStack).includes(cleanKeyword));
   }
 
   /**
@@ -148,9 +181,6 @@ const ProjectsPage = (_props: ProjectsPageProps) => {
     // 검색어가 없으면 아무것도 반환하지 않습니다.
     if (!keyword) return;
 
-    // 검색어를 정제합니다.
-    const cleanKeyword = cleanText(keyword);
-
     // 보조 검색어를 찾습니다.
     const subKeyword = SUB_KEYWORDS.find(([key]) => cleanText(key).includes(cleanKeyword));
 
@@ -158,27 +188,28 @@ const ProjectsPage = (_props: ProjectsPageProps) => {
     return subKeyword?.[1];
   }
 
-
   /**
    * 검색어가 변경되었을 때 호출되는 함수입니다.
-   * 검색어를 URL에 반영합니다.
-   * 결과는 URL을 통해 수신받아 이용합니다.
+   * 검색 결과는 바로 바꾸고, URL은 입력이 멈춘 뒤에 바꿉니다.
    *
    * @param event - 검색어 변경 이벤트
    */
   function handleKeywordChange(event: ChangeEvent<HTMLInputElement>): void {
+    const keyword = event.target.value;
+
     // 검색어를 상태에 반영합니다.
-    setKeyword(event.target.value);
+    setKeyword(keyword);
 
     // 검색어를 URL에 반영합니다.
-    const params = new URLSearchParams(searchParams);
+    // 글자마다 반영하면 Safari가 허용하는 횟수를 넘어 오류가 날 수 있으므로, 입력이 멈추면 한 번만 반영합니다.
+    window.clearTimeout(urlTimeoutRef.current);
+    urlTimeoutRef.current = window.setTimeout(() => {
+      const params = new URLSearchParams(window.location.search);
+      params.set("keyword", keyword);
 
-    // 파라미터를 새로운 값으로 업데이트
-    params.set("keyword", event.target.value);
-
-    // 변경된 파라미터를 사용해 URL을 업데이트
-    // History를 남기지 않기 위해 replace를 사용합니다.
-    router.replace(`?${params.toString()}`, { scroll: false });
+      urlKeywordRef.current = keyword;
+      replaceSearchParams(params);
+    }, URL_UPDATE_DELAY_MS);
   }
 
   /**
@@ -233,14 +264,14 @@ const ProjectsPage = (_props: ProjectsPageProps) => {
                 <ProjectItem
                   title={project.title}
                   role={project.role}
-                  organization={project.organization ?? { name: "개인 프로젝트" }}
+                  organization={project.organization ?? PERSONAL_ORGANIZATION}
                   techStacks={project.techStacks}
                   summary={project.summary}
                   period={project.period}
                   duration={project.duration}
                   thumbnail={project.thumbnail}
                   link={project.link}
-                  searchKeyword={keyword || undefined}
+                  searchKeyword={keyword && hasSearchedTechStack(project.techStacks) ? keyword : undefined}
                 />
               </li>
             ))}

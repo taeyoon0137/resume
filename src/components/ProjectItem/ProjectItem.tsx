@@ -7,10 +7,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import { memo } from "react";
+
 import * as stylex from "@stylexjs/stylex";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 import { Icon, Linkable, Tag, Text } from "@/elements";
 import { cleanText } from "@/utils";
@@ -41,8 +42,6 @@ const ProjectItem = ({
   link,
   searchKeyword,
 }: ProjectItemProps) => {
-  const pathname = usePathname();
-
   /**
    * 기술 스택 목록을 렌더링합니다.
    * 검색어가 포함된 기술 스택은 강조합니다.
@@ -57,14 +56,32 @@ const ProjectItem = ({
       <li key={techStack}>
         <Link
           href={{ pathname: `/project`, query: { keyword: techStack } }}
-          replace={pathname === "/project"}
           scroll={false}
           prefetch={false}
+          onNavigate={(event) => handleTechStackNavigate(event, techStack)}
         >
           <Tag label={techStack} kind={isSearched ? "primary" : "secondary"} pressable />
         </Link>
       </li>
     );
+  }
+
+  /**
+   * 기술 스택을 눌렀을 때 페이지 이동을 처리합니다.
+   * 이미 프로젝트 목록을 보고 있다면, 서버에 요청하지 않고 검색어만 바꿉니다.
+   *
+   * @param event - 이동을 취소할 수 있는 이벤트
+   * @param techStack - 기술 스택
+   */
+  function handleTechStackNavigate(event: { preventDefault: () => void }, techStack: string): void {
+    if (window.location.pathname !== "/project") return;
+
+    event.preventDefault();
+
+    // 클릭한 시점의 페이지 주소가 이벤트에 기록되도록, 클릭 이벤트를 기록한 뒤 주소를 바꿉니다.
+    window.setTimeout(() => {
+      window.history.replaceState(null, "", `?${new URLSearchParams({ keyword: techStack })}`);
+    });
   }
 
   /**
@@ -294,4 +311,4 @@ const styles = stylex.create({
   },
 });
 
-export default ProjectItem;
+export default memo(ProjectItem);

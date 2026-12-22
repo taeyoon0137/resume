@@ -21,6 +21,12 @@ import type {
 } from "./contents.type";
 
 /**
+ * 프로젝트의 소속 정보를 저장합니다.
+ * 콘텐츠를 다시 계산할 때 같은 소속의 객체를 재사용해, 내용이 바뀌지 않은 프로젝트는 다시 렌더링하지 않습니다.
+ */
+const organizations = new Map<string, { name: string; link: string | undefined }>();
+
+/**
  * ### 컨텐츠
  *
  * 컴포넌트에 사용되는 텍스트, 이미지 등의 컨텐츠를 정의합니다.
@@ -28,15 +34,32 @@ import type {
  */
 export const content = createContent(contentData, buildDate);
 
+let latestContent = { month: getMonthKey(buildDate), content };
+
 /**
  * 현재 날짜 기준으로 다시 계산한 콘텐츠를 반환합니다.
  * 마운트 이후 날짜 의존 값을 갱신할 때 사용합니다.
+ * 날짜에 따라 달라지는 값은 연도와 월만으로 계산하므로, 같은 달에는 앞서 계산한 콘텐츠를 그대로 반환합니다.
  *
  * @param now 기준 날짜
  * @returns 가공된 컨텐츠
  */
 export function createLiveContent(now: Date) {
-  return createContent(contentData, now);
+  const month = getMonthKey(now);
+
+  if (latestContent.month !== month) latestContent = { month, content: createContent(contentData, now) };
+
+  return latestContent.content;
+}
+
+/**
+ * 연도와 월이 같은 날짜는 같은 숫자로 변환합니다.
+ *
+ * @param date 기준 날짜
+ * @returns 연도에 12를 곱하고 getMonth()의 반환값을 더한 수
+ */
+function getMonthKey(date: Date): number {
+  return date.getFullYear() * 12 + date.getMonth();
 }
 
 /**
@@ -380,8 +403,6 @@ function getProjects(projects: ContentProject[], now: Date) {
   return projects
     .filter((project) => !project.hidden)
     .map((project) => {
-      const companyInfo = contentData.companies.find((company) => company.company === project.organization);
-      const orgName = companyInfo?.handle ?? companyInfo?.company ?? project.organization;
       const duration = project.still
         ? getProjectMonthLength(project.startYear, project.startMonth, now.getFullYear(), now.getMonth() + 1)
         : project.endYear && project.endMonth
@@ -395,12 +416,7 @@ function getProjects(projects: ContentProject[], now: Date) {
         role: project.roles?.join(" & "),
         link: project.link,
         priority: project.priority,
-        organization: orgName
-          ? {
-              name: orgName,
-              link: companyInfo?.link,
-            }
-          : undefined,
+        organization: getOrganization(project.organization),
         techStacks: project.techStacks,
         summary: project.content?.summary,
         details: project.content?.details,
@@ -409,6 +425,27 @@ function getProjects(projects: ContentProject[], now: Date) {
         thumbnail: project.thumbnail,
       };
     });
+}
+
+/**
+ * 프로젝트 소속의 표시 이름과 링크를 반환합니다.
+ *
+ * @param organization 프로젝트에 등록된 소속 이름
+ * @returns 소속 정보
+ */
+function getOrganization(organization?: string) {
+  if (!organization) return undefined;
+
+  const known = organizations.get(organization);
+
+  if (known) return known;
+
+  const company = contentData.companies.find((company) => company.company === organization);
+  const info = { name: company?.handle ?? organization, link: company?.link };
+
+  organizations.set(organization, info);
+
+  return info;
 }
 
 /**
