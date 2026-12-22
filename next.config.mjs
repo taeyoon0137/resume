@@ -72,7 +72,12 @@ const contentSecurityPolicy = [
 const nextConfig = {
   // Next.js 개발 서버가 AGENTS.md에 안내 문구를 자동으로 추가하지 않도록 합니다.
   agentRules: false,
-  experimental: { agentUpgrade: false },
+  experimental: {
+    agentUpgrade: false,
+    // 화면을 이동할 때 새 제목이 도착하기 전까지 문서 제목이 비지 않도록 합니다.
+    // 제목이 비면 스크린 리더와 방문 분석이 잘못된 제목을 읽습니다. (vercel/next.js#102582)
+    optimisticRouting: false,
+  },
   env: {
     // 빌드 시점 날짜를 서버와 클라이언트 번들에 동일하게 주입합니다.
     // 재직 기간 등 날짜 의존 값의 hydration 기준값으로 사용됩니다.
