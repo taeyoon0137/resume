@@ -6,6 +6,7 @@
  */
 
 import "../styles/css/globals.css";
+import "@/contents/contents.validate";
 
 import { Root } from "@/screens";
 import { LayoutProps } from "@/types";

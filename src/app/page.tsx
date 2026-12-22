@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { Root } from "@/screens";
+import { Root } from "@/screens/Root";
 
 /**
  * ### 루트 페이지

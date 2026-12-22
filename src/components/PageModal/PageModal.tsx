@@ -10,13 +10,11 @@
 import { Suspense, useContext, useEffect, useId, useLayoutEffect, useRef } from "react";
 
 import * as stylex from "@stylexjs/stylex";
-import { m } from "framer-motion";
 import { useRouter, useSearchParams } from "next/navigation";
 
-import { IsModalContext, ModalContext, ModalTitleIdContext } from "@/contexts";
+import { IsModalContext, IsModalOpenContext, ModalContext, ModalTitleIdContext } from "@/contexts";
 
 import type { PageModalProps } from "./PageModal.type";
-import type { MotionProps } from "framer-motion";
 
 /**
  * ### PageModal
@@ -157,24 +155,25 @@ const PageModalInner = ({ children }: PageModalProps) => {
   return (
     <IsModalContext.Provider value={true}>
       <ModalTitleIdContext.Provider value={titleId}>
-        <m.div
-          key={modalId}
-          ref={scrollRef}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={titleId}
-          {...transition}
-          {...stylex.props(styles.modal)}
-        >
-          <button
-            type="button"
-            onClick={handleBackdropClick}
-            aria-label="닫기"
-            tabIndex={-1}
-            {...stylex.props(styles.backdrop)}
-          />
-          {children}
-        </m.div>
+        {/* 모달 안의 페이지는 맨 위에 있으므로 딤 처리하지 않습니다. */}
+        <IsModalOpenContext.Provider value={false}>
+          <div
+            ref={scrollRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            {...stylex.props(styles.modal)}
+          >
+            <button
+              type="button"
+              onClick={handleBackdropClick}
+              aria-label="닫기"
+              tabIndex={-1}
+              {...stylex.props(styles.backdrop)}
+            />
+            {children}
+          </div>
+        </IsModalOpenContext.Provider>
       </ModalTitleIdContext.Provider>
     </IsModalContext.Provider>
   );
@@ -204,30 +203,16 @@ function getFocusableElements(container: HTMLElement): HTMLElement[] {
 }
 
 /**
- * ### 트랜지션
+ * ### 등장 애니메이션
  *
- * 화면 전환 애니메이션을 설정합니다.
+ * 모달이 화면 아래에서 올라오는 애니메이션을 설정합니다.
  */
-const transition: MotionProps = {
-  initial: {
-    y: "100vh",
+const enter = stylex.keyframes({
+  from: {
+    transform: "translateY(100vh)",
     opacity: 0,
   },
-  animate: {
-    y: 0,
-    opacity: 1,
-    transition: {
-      bounce: 0,
-      delay: 0.2,
-      duration: 0.2,
-      ease: [0, 0.6, 0.4, 1],
-    },
-  },
-  exit: {
-    y: "100vh",
-    opacity: 0,
-  },
-};
+});
 
 const styles = stylex.create({
   modal: {
@@ -239,6 +224,11 @@ const styles = stylex.create({
     display: "block",
     overflow: "auto",
     cursor: "pointer",
+    animationName: enter,
+    animationDuration: "200ms",
+    animationDelay: "200ms",
+    animationTimingFunction: "cubic-bezier(0, 0.6, 0.4, 1)",
+    animationFillMode: "backwards",
   },
   backdrop: {
     position: "absolute",

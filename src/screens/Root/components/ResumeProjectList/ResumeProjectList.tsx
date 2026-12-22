@@ -8,9 +8,9 @@
  */
 
 import { useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 import * as stylex from "@stylexjs/stylex";
-import { m } from "framer-motion";
 import Link from "next/link";
 
 import { trackEvent } from "@/api";
@@ -21,8 +21,6 @@ import { useLiveContent } from "@/hooks";
 
 import { colors } from "../../../../styles/variable/colors.stylex";
 import { spaces } from "../../../../styles/variable/spaces.stylex";
-
-import type { HTMLMotionProps } from "framer-motion";
 
 type ResumeProject = (typeof content.projects)[number];
 type IndexedProject = {
@@ -52,6 +50,7 @@ type PriorityProject = IndexedProject & { project: ResumeProject & { priority: n
 const ResumeProjectList = () => {
   const contentId = useId();
   const liveContent = useLiveContent();
+  const listRef = useRef<HTMLDivElement>(null);
   const sectionTitleRef = useRef<HTMLDivElement>(null);
   const [expand, setExpand] = useState(false);
   const [showPriorityOnly, setShowPriorityOnly] = useState(false);
@@ -63,18 +62,46 @@ const ResumeProjectList = () => {
    */
   function toggleExpand(): void {
     trackEvent(expand ? "All Resume Hidden" : "All Resume Revealed");
-    if (expand) setShowPriorityOnly(false);
-    setExpand((prev) => !prev);
+    // 우선순위 필터를 해제하고 전체 목록을 먼저 렌더링해 목록이 전체 높이에서 접히도록 합니다.
+    if (expand) flushSync(() => setShowPriorityOnly(false));
     scrollToSectionTitle();
+    changeExpand(!expand);
   }
 
   /**
    * 주요 프로젝트 표시 상태를 변경합니다.
    */
   function togglePriorityOnly(): void {
-    setExpand(true);
     setShowPriorityOnly((prev) => !prev);
     scrollToSectionTitle();
+    changeExpand(true);
+  }
+
+  /**
+   * 프로젝트 목록을 펼치거나 접을 때 높이 변화를 애니메이션으로 보여줍니다.
+   *
+   * @param nextExpand 프로젝트 목록을 펼칠지 여부입니다.
+   */
+  function changeExpand(nextExpand: boolean): void {
+    const list = listRef.current;
+    if (!list || nextExpand === expand) return;
+
+    const { height, flexGrow } = window.getComputedStyle(list);
+    const { scrollY } = window;
+
+    // 변경 후의 높이를 바로 측정할 수 있도록 목록의 펼침 상태를 DOM에 먼저 반영합니다.
+    flushSync(() => setExpand(nextExpand));
+    list.getAnimations().forEach((animation) => animation.cancel());
+    const nextHeight = nextExpand ? window.getComputedStyle(list).height : "0px";
+
+    // 목록 높이가 바뀌기 전의 스크롤 위치로 되돌립니다.
+    // 진행 중이던 스크롤은 여기서 멈추고 애니메이션이 끝난 뒤 다시 시작합니다.
+    window.scrollTo(0, scrollY);
+
+    list.animate([{ height, flexGrow }, { height: nextHeight, flexGrow: nextExpand ? 0 : 1 }], {
+      duration: 400,
+      easing: "ease-out",
+    });
   }
 
   /**
@@ -176,29 +203,15 @@ const ResumeProjectList = () => {
     return a.project.priority - b.project.priority || a.index - b.index;
   }
 
-  /**
-   * ### 애니메이션 설정
-   *
-   * 프로젝트 목록이 펼쳐지거나 닫히도록 하는 애니메이션을 설정합니다.
-   */
-  const animation: HTMLMotionProps<"div"> = {
-    initial: { flexGrow: 1, height: 0 },
-    animate: {
-      flexGrow: expand ? 0 : 1,
-      height: expand ? "auto" : 0,
-      transition: {
-        type: "tween",
-        duration: 0.4,
-        bounce: 0,
-      },
-    },
-    exit: { flexGrow: 1, height: 0 },
-  };
-
   return (
     <>
       <div {...stylex.props(styles.container, expand && styles.containerExpanded)}>
-        <m.div id={contentId} {...animation} {...stylex.props(styles.ignoreCollapse)}>
+        <div
+          ref={listRef}
+          id={contentId}
+          style={{ flexGrow: expand ? 0 : 1, height: expand ? "auto" : 0 }}
+          {...stylex.props(styles.ignoreCollapse)}
+        >
           <section>
             <div ref={sectionTitleRef} {...stylex.props(styles.sectionHeader)}>
               <SectionHeader title="프로젝트" style={styles.sectionTitle} />
@@ -250,7 +263,7 @@ const ResumeProjectList = () => {
               </section>
             </>
           )}
-        </m.div>
+        </div>
       </div>
       <button
         type="button"

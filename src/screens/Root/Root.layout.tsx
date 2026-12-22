@@ -10,7 +10,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import * as stylex from "@stylexjs/stylex";
-import { AnimatePresence, domAnimation, LazyMotion } from "framer-motion";
 
 import { GoogleTag, initAmplitude, trackEvent } from "@/api";
 import { PageBackground } from "@/components";
@@ -263,13 +262,11 @@ const RootLayout = ({ modal, children }: RootLayoutProps) => {
         <ModalContext.Provider value={setModalList}>
           {/* 테마 상태 처리 */}
           <ThemeContext.Provider value={themeContext}>
-            <LazyMotion features={domAnimation} strict>
-              {/* 페이지 처리 */}
-              <IsModalOpenContext.Provider value={isModalOpen}>{children}</IsModalOpenContext.Provider>
+            {/* 페이지 처리 */}
+            <IsModalOpenContext.Provider value={isModalOpen}>{children}</IsModalOpenContext.Provider>
 
-              {/* 상위 페이지 처리 */}
-              <AnimatePresence>{modal}</AnimatePresence>
-            </LazyMotion>
+            {/* 상위 페이지 처리 */}
+            {modal}
           </ThemeContext.Provider>
         </ModalContext.Provider>
       </body>

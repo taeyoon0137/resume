@@ -10,7 +10,6 @@
 import { useContext, useEffect, useRef, useState } from "react";
 
 import * as stylex from "@stylexjs/stylex";
-import { m } from "framer-motion";
 import { useRouter } from "next/navigation";
 
 import { IsModalContext, ModalTitleIdContext } from "@/contexts";
@@ -63,7 +62,7 @@ const PageHeader = ({ title, below, style, ...props }: PageHeaderProps) => {
   }
 
   return (
-    <m.header
+    <header
       ref={headerRef}
       {...stylex.props(styles.symbolContainer, sticky && styles.symbolContainerOnSticky, style)}
       {...props}
@@ -85,7 +84,7 @@ const PageHeader = ({ title, below, style, ...props }: PageHeaderProps) => {
         </button>
       </div>
       {below}
-    </m.header>
+    </header>
   );
 };
 

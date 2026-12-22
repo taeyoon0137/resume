@@ -10,7 +10,6 @@
 import { useContext, useEffect, useRef, useState } from "react";
 
 import * as stylex from "@stylexjs/stylex";
-import { m } from "framer-motion";
 
 import { TaeyoonSymbol } from "@/assets";
 import { IsModalOpenContext, ThemeContext } from "@/contexts";
@@ -52,7 +51,7 @@ const ResumeHeader = () => {
   }
 
   return (
-    <m.header
+    <header
       ref={headerRef}
       {...stylex.props(
         !isModalOpen && styles.symbolContainerSticky,
@@ -71,7 +70,7 @@ const ResumeHeader = () => {
       >
         <Icon name="moon" size={20} fill={colors.contentGrayA1} />
       </button>
-    </m.header>
+    </header>
   );
 };
 

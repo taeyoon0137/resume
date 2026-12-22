@@ -6,4 +6,4 @@
  */
 
 export * from "./contents";
-export * from "./contents.type";
+export type * from "./contents.type";

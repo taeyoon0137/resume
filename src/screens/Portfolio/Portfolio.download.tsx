@@ -23,6 +23,9 @@ const PORTFOLIO_FILE_PATH = PORTFOLIO_DOWNLOAD_PATH;
 const HOME_PATH = "/";
 const REDIRECT_DELAY_MS = 1200;
 
+// 분석 도구가 응답하지 않아도 다운로드가 막히지 않도록, 이벤트 전송을 기다리는 시간을 제한합니다.
+const ANALYTICS_TIMEOUT_MS = 3000;
+
 /**
  * ### PortfolioDownload
  *
@@ -38,7 +41,7 @@ const PortfolioDownload = (_props: PortfolioDownloadProps) => {
   useEffect(startDownloadFlow, []);
 
   /**
-   * 다운로드 이벤트 기록, 파일 다운로드, 메인 페이지 이동을 순서대로 시작합니다.
+   * 다운로드 이벤트를 전송한 뒤 파일 다운로드를 시작하고 메인 페이지로 이동합니다.
    * StrictMode의 effect 중복 실행에도 한 번만 동작하도록 막습니다.
    */
   function startDownloadFlow(): void {
@@ -49,14 +52,20 @@ const PortfolioDownload = (_props: PortfolioDownloadProps) => {
     // 이벤트가 유실되지 않도록 직접 초기화합니다. 중복 초기화는 내부에서 차단됩니다.
     initAmplitude();
     trackEvent("File Downloaded", { URL: `${window.location.origin}${PORTFOLIO_FILE_PATH}` });
-    flushAnalytics();
 
-    // 파일 응답이 attachment라 페이지를 벗어나지 않고 다운로드만 시작됩니다.
-    window.location.assign(PORTFOLIO_FILE_PATH);
+    const timeout = new Promise<void>((resolve) => {
+      window.setTimeout(resolve, ANALYTICS_TIMEOUT_MS);
+    });
 
-    window.setTimeout(() => {
-      window.location.replace(HOME_PATH);
-    }, REDIRECT_DELAY_MS);
+    // Safari에서는 다운로드를 시작하면 분석 도구 로딩이 취소되므로, 이벤트 전송이 시작되거나 제한 시간이 지날 때까지 기다립니다.
+    Promise.race([flushAnalytics(), timeout]).then(() => {
+      // 파일 응답이 attachment라 페이지를 벗어나지 않고 다운로드만 시작됩니다.
+      window.location.assign(PORTFOLIO_FILE_PATH);
+
+      window.setTimeout(() => {
+        window.location.replace(HOME_PATH);
+      }, REDIRECT_DELAY_MS);
+    });
   }
 
   return (

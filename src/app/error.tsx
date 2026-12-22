@@ -7,7 +7,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { PageEmpty } from "@/components";
+import { PageEmpty } from "@/components/PageEmpty";
 
 /**
  * ### 라우트 에러 페이지
