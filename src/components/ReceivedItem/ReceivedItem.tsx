@@ -54,7 +54,7 @@ const ReceivedItem = ({ title, info, date, thumbnail, link }: ReceivedItemProps)
             src={thumbnail}
             alt={title}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 980px) 200px, 240px"
+            sizes="(max-width: 640px) 88vw, (max-width: 980px) 200px, 240px"
             {...stylex.props(styles.thumbnailImage)}
           />
         </figure>
