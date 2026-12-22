@@ -217,6 +217,7 @@ const styles = stylex.create({
   },
   orgLink: {
     display: "inline",
+    whiteSpace: "nowrap",
   },
   orgLinkable: {
     textDecoration: {

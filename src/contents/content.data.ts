@@ -12,6 +12,10 @@ import {
   img_activity_thumbnail_medium_semantic,
   img_activity_thumbnail_whatssub_blog_interview,
   img_project_thumbnail_bang,
+  img_project_thumbnail_inedit_canvas_dark,
+  img_project_thumbnail_inedit_canvas_light,
+  img_project_thumbnail_inedit_icon_dark,
+  img_project_thumbnail_inedit_icon_light,
   img_project_thumbnail_vendit_at_gangnam,
   img_project_thumbnail_vendit_brochure,
   img_project_thumbnail_vendit_icon,
@@ -25,9 +29,14 @@ import {
   img_project_thumbnail_whatssub_design_system,
   img_project_thumbnail_whatssub_figma_plugin,
   img_project_thumbnail_whatssub_global,
+  img_side_project_thumbnail_arch_dark,
+  img_side_project_thumbnail_arch_light,
   img_side_project_thumbnail_cc,
   img_side_project_thumbnail_echoscript,
+  img_side_project_thumbnail_flow_dark,
+  img_side_project_thumbnail_flow_light,
   img_side_project_thumbnail_sdvd,
+  img_side_project_thumbnail_stellar,
 } from "@/assets";
 
 import type { ContentData } from "./contents.type";
@@ -84,6 +93,19 @@ export const contentData: ContentData = {
     "Hackle",
   ],
   companies: [
+    {
+      company: "주식회사 인에디트",
+      handle: "inédit",
+      link: "https://brandazine.com",
+      jobs: [
+        {
+          roles: ["Product Designer"],
+          startYear: 2026,
+          startMonth: 8,
+          still: true,
+        },
+      ],
+    },
     {
       company: "주식회사 벤디트",
       handle: "vendit",
@@ -245,6 +267,49 @@ export const contentData: ContentData = {
   ],
   projects: [
     {
+      project: "Canvas Design System",
+      roles: ["Product Designer"],
+      thumbnail: {
+        light: img_project_thumbnail_inedit_canvas_light,
+        dark: img_project_thumbnail_inedit_canvas_dark,
+      },
+      organization: "주식회사 인에디트",
+      techStacks: ["Figma", "TypeScript", "React", "React Native", "Tailwind"],
+      content: {
+        summary: [
+          "기존 디자인 시스템과 새로운 브랜드 체계, 흩어져 있던 앱과 웹 디자인을 단일 시스템으로 체계화",
+          "DTCG의 디자인 토큰 표준 형식을 확장하여 토큰 기반 체계 구축",
+          "앱과 웹을 위한 공통 컴포넌트 설계",
+          "누구나 디자인 시스템을 확인하고 활용할 수 있도록 AI 에이전트용 지침과 스킬 제공",
+          "디자인 시스템 문서 고도화",
+        ],
+      },
+      startYear: 2026,
+      startMonth: 8,
+      still: true,
+    },
+    {
+      project: "Brandazine Icon Glyphs",
+      roles: ["Product Designer"],
+      thumbnail: {
+        light: img_project_thumbnail_inedit_icon_light,
+        dark: img_project_thumbnail_inedit_icon_dark,
+      },
+      organization: "주식회사 인에디트",
+      techStacks: ["Figma", "TypeScript", "React", "React Native"],
+      content: {
+        summary: [
+          "브랜더진 전용 아이콘의 공용 그리드 규격 설계 및 스타일 표준화",
+          "기본 아이콘 약 300여 종 및 반자동화된 합성 아이콘 약 6,600여 종 제공",
+          "아이콘 검수와 합성 아이콘 제작을 위한 피그마 플러그인 개발",
+          "제품에 필요한 형식만 설치할 수 있도록 아이콘을 형식별로 분리 배포",
+        ],
+      },
+      startYear: 2026,
+      startMonth: 8,
+      still: true,
+    },
+    {
       project: "VPMS – 숙박업의 미래",
       roles: ["Product Designer"],
       thumbnail: img_project_thumbnail_vendit_vpms,
@@ -263,7 +328,8 @@ export const contentData: ContentData = {
       },
       startYear: 2024,
       startMonth: 11,
-      still: true,
+      endYear: 2026,
+      endMonth: 7,
       priority: 1,
     },
     {
@@ -307,7 +373,8 @@ export const contentData: ContentData = {
       },
       startYear: 2024,
       startMonth: 11,
-      still: true,
+      endYear: 2026,
+      endMonth: 7,
       priority: 2,
     },
     {
@@ -326,7 +393,8 @@ export const contentData: ContentData = {
       },
       startYear: 2024,
       startMonth: 11,
-      still: true,
+      endYear: 2026,
+      endMonth: 7,
       priority: 3,
     },
     {
@@ -547,6 +615,66 @@ export const contentData: ContentData = {
     },
   ],
   sideProjects: [
+    {
+      project: "Flow",
+      roles: ["Product Designer", "FE Engineer"],
+      thumbnail: {
+        light: img_side_project_thumbnail_flow_light,
+        dark: img_side_project_thumbnail_flow_dark,
+      },
+      link: "https://github.com/taeyoon0137/flow",
+      techStacks: ["TypeScript", "React Native"],
+      content: {
+        summary: [
+          "제품 기획 단계에서 디지털 애플리케이션의 사용자 경험을 추상화하여 재사용성과 확장성을 높이는 기획 및 설계 방법론 제안",
+          "애플리케이션의 기능을 목적별로 나누고 각 단위(Flow)의 입력과 결과를 정의",
+          "Flow의 기획 및 설계 방법을 다룬 개념서를 한국어와 영어로 집필",
+          "Flow를 적용할 수 있는 TypeScript 및 React Native 라이브러리 개발 및 배포",
+        ],
+      },
+      startYear: 2026,
+      startMonth: 12,
+      still: true,
+    },
+    {
+      project: "Arch",
+      roles: ["Product Planner", "Product Designer"],
+      thumbnail: {
+        light: img_side_project_thumbnail_arch_light,
+        dark: img_side_project_thumbnail_arch_dark,
+      },
+      link: "https://github.com/taeyoon0137/arch-browser",
+      techStacks: ["Swift", "Chromium", "WebKit", "Codex", "Claude"],
+      content: {
+        summary: [
+          "Arc의 주요 기능을 이어받은 macOS용 브라우저",
+          "보고 있던 탭은 그대로 두고 외부 AI 에이전트가 백그라운드 탭에서 작업하는 기능 설계",
+          "평소 쓰는 AI 에이전트를 연결해 탭에서 바로 작업을 맡기는 기능 기획",
+          "AI 에이전트의 탭 접근 범위와 작업 권한을 설정하고 요청을 승인하는 인터페이스 디자인",
+          "사용자의 설명을 바탕으로 AI가 플러그인을 만드는 기능 기획",
+        ],
+      },
+      startYear: 2026,
+      startMonth: 10,
+      still: true,
+    },
+    {
+      project: "Project Stellar",
+      roles: ["Product Planner", "Product Designer"],
+      thumbnail: img_side_project_thumbnail_stellar,
+      link: "https://github.com/taeyoon0137/project-stellar",
+      techStacks: ["Rust", "Swift", "Codex", "Claude"],
+      content: {
+        summary: [
+          "디자인 파일을 Git으로 관리하는 macOS용 UI 디자인 도구 기획",
+          "디자인 요소와 속성별로 변경 사항을 검토하고 Git에 기록하는 인터페이스 디자인",
+          "AI 에이전트가 디자인을 읽고 수정하는 작업 흐름 설계",
+        ],
+      },
+      startYear: 2026,
+      startMonth: 6,
+      still: true,
+    },
     {
       project: "College Calendar",
       roles: ["Product Designer", "Full-Stack Engineer"],

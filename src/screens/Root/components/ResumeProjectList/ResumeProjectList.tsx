@@ -283,6 +283,11 @@ const styles = stylex.create({
     },
     position: "relative",
     flexGrow: 1,
+    // 위쪽 요약이 길어져도 접힌 목록에서 제목과 검색창이 가려지지 않게 합니다.
+    minHeight: {
+      default: 260,
+      [MOBILE]: 0,
+    },
     overflow: "hidden",
   },
   containerExpanded: {

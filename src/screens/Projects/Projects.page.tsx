@@ -26,7 +26,7 @@ import type { ChangeEvent } from "react";
 
 // 찾아볼 보조 검색어 목록입니다.
 // 한글 표기로 검색해도 영문 기술 스택을 안내하도록 매핑합니다.
-// 접두사가 겹치는 항목은 더 짧은 표기를 먼저 두어 의도한 스택이 우선 매칭되게 합니다.
+// 표기가 겹치는 항목은 더 짧은 표기를 먼저 두어 의도한 스택이 우선 매칭되게 합니다.
 const SUB_KEYWORDS = Object.entries({
   피그마: "Figma",
   리액트: "React",
@@ -39,6 +39,7 @@ const SUB_KEYWORDS = Object.entries({
   테일윈드: "Tailwind",
   프로토파이: "Protopie",
   포토샵: "Photoshop",
+  러스트: "Rust",
   일러스트레이터: "Illustrator",
   인디자인: "InDesign",
   스케치: "Sketch",
@@ -48,6 +49,11 @@ const SUB_KEYWORDS = Object.entries({
   센트리: "Sentry",
   워드프레스: "WordPress",
   핵클: "Hackle",
+  스위프트: "Swift",
+  크로미움: "Chromium",
+  웹킷: "WebKit",
+  코덱스: "Codex",
+  클로드: "Claude",
 });
 
 /**

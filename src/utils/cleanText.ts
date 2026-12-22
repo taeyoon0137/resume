@@ -9,7 +9,7 @@ import * as hangul from "hangul-js";
 
 /**
  * 유연한 검색을 위해 텍스트를 정제합니다.
- * 한글/영문/숫자 외 문자를 제거하고 소문자로 바꾼 뒤,
+ * 한글/영문/숫자 외 문자와 악센트를 제거하고 소문자로 바꾼 뒤,
  * 자모를 분리하여 중간 검색이 가능하도록 합니다.
  *
  * @param text 정제할 텍스트입니다.
@@ -23,5 +23,8 @@ export function cleanText(text: string): string {
   // 'ㄱ-ㅎㅏ-ㅣ' : 한글 자모
   // ^ : not (이외의 문자들)
   // g : 전역 검색
-  return hangul.disassemble(text.replace(/[^가-힣a-zA-Z0-9ㄱ-ㅎㅏ-ㅣ]/g, "").toLowerCase()).join("");
+  // 라틴 문자만 기본 글자와 악센트로 분해하여, 아래 정규식에서 악센트만 제거되도록 합니다. (é → e)
+  const decomposedText = text.replace(/\p{Script=Latin}/gu, (letter) => letter.normalize("NFD"));
+
+  return hangul.disassemble(decomposedText.replace(/[^가-힣a-zA-Z0-9ㄱ-ㅎㅏ-ㅣ]/g, "").toLowerCase()).join("");
 }
