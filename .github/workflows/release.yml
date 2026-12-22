@@ -29,10 +29,10 @@ jobs:
           persist-credentials: false
 
       - name: Setup Mise
-        uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          version: 2026.8.14
-          sha256: 7cd12d6002d5b3c83a89cad79023712faf2a36f9e8b2ee2061dac5135b3de0ed
+          version: 2026.12.14
+          sha256: 84f22ab67d913ff12e98d6275c0a5aa4d11bcfa6cd2e55deda364982575c336a
 
       - name: Recover an unfinished GitHub Release
         env:

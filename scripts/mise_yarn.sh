@@ -8,25 +8,25 @@
 
 set -euo pipefail
 
-readonly MISE_VERSION="2026.8.14"
+readonly MISE_VERSION="2026.12.14"
 readonly MISE_RELEASE_URL="https://github.com/jdx/mise/releases/download/v${MISE_VERSION}"
 
 case "$(uname -s):$(uname -m)" in
   Darwin:arm64)
     readonly MISE_BINARY="mise-v${MISE_VERSION}-macos-arm64"
-    readonly MISE_BINARY_SHA256="ba93b3fe7e47964e4392d40c8b7bfa5740e8c2a0a575e3e86268e9764082ed3e"
+    readonly MISE_BINARY_SHA256="7c6b84b0b74f7533a48f46bec110ec9166da7fd06c884a62e95e0233cab1bf7c"
     ;;
   Darwin:x86_64)
     readonly MISE_BINARY="mise-v${MISE_VERSION}-macos-x64"
-    readonly MISE_BINARY_SHA256="02fdcaac111c2eb056432172c1c5c469b335dfd95115140c3c5524a24a889c12"
+    readonly MISE_BINARY_SHA256="856f593295d412f8b611189b2247300f5c4a84668ca60e6974a16587b72610d1"
     ;;
   Linux:aarch64|Linux:arm64)
     readonly MISE_BINARY="mise-v${MISE_VERSION}-linux-arm64"
-    readonly MISE_BINARY_SHA256="bc2c447a7e498b0bed0a421cc2101b407fef09a3195670d35a4aa3f43cd868a1"
+    readonly MISE_BINARY_SHA256="ccb47c46a9e728ab2fb7943219d8ea42ab290084febd5fe090253d1a6484aba7"
     ;;
   Linux:x86_64)
     readonly MISE_BINARY="mise-v${MISE_VERSION}-linux-x64"
-    readonly MISE_BINARY_SHA256="7cd12d6002d5b3c83a89cad79023712faf2a36f9e8b2ee2061dac5135b3de0ed"
+    readonly MISE_BINARY_SHA256="84f22ab67d913ff12e98d6275c0a5aa4d11bcfa6cd2e55deda364982575c336a"
     ;;
   *)
     echo "Error: unsupported platform for the Mise bootstrap: $(uname -s) $(uname -m)" >&2

@@ -87,7 +87,7 @@
 
 ## 명령어
 
-Mise가 `mise.toml`에 고정된 Node.js 24.19.0과 Yarn 4.18.0을 선택합니다. 처음에는 `mise install`로 도구를 설치합니다.
+Mise가 `mise.toml`에 고정된 Node.js 26.15.1과 Yarn 4.19.0을 선택합니다. 처음에는 `mise install`로 도구를 설치합니다.
 
 - 의존성 설치: `yarn install`
 - 개발 서버: `yarn dev`
@@ -124,7 +124,7 @@ Mise가 `mise.toml`에 고정된 Node.js 24.19.0과 Yarn 4.18.0을 선택합니�
 - `.nvmrc`, 다른 도구 관리자 설정, Corepack 명령을 다시 추가하지 않습니다.
 - `package.json`의 `engines.node`는 배포 환경 호환 범위만 나타내며 정확한 패치 버전은 `mise.toml`을 따릅니다.
 - Yarn은 `mise.toml`의 HTTP backend에 공식 CLI URL과 SHA-512를 함께 고정해 설치 시 검증합니다.
-- GitHub Actions는 커밋 SHA로 고정된 공식 Mise Action과 SHA-256으로 고정된 Mise 2026.8.14를 사용하고 `mise.lock`에 따라 도구를 설치합니다.
+- GitHub Actions는 커밋 SHA로 고정된 공식 Mise Action과 SHA-256으로 고정된 Mise 2026.12.14를 사용하고 `mise.lock`에 따라 도구를 설치합니다.
 - Vercel의 설치와 빌드는 `scripts/mise_yarn.sh`가 공식 Mise 바이너리의 SHA-256을 확인한 뒤 `mise install --locked`와 `mise exec`으로 Yarn을 실행합니다. `vercel.json`의 두 명령을 함께 유지합니다.
 - Mise, Node.js 또는 Yarn 버전을 바꿀 때는 `mise.toml`, `mise.lock`, `packageManager`, CI와 Vercel의 Mise 버전 및 체크섬을 함께 확인합니다.
 

@@ -37,7 +37,7 @@ ${badgeBlock}
 
 본 프로젝트는 프로덕트 디자이너 및 프론트엔드 엔지니어로 근무 중인 이태윤의 이력서이자 포트폴리오 웹사이트입니다. 이력서에 표시되는 데이터는 `src/contents/content.data.ts`에서 관리되며, 화면에 표시되는 UI는 Next.js와 StyleX를 사용하여 구현되었습니다.
 
-개발 도구 버전은 Mise가 관리합니다. Mise를 설치한 뒤 `mise install`을 실행하면 `mise.toml`에 고정된 Node.js 24.19.0과 Yarn 4.18.0이 설치됩니다.
+개발 도구 버전은 Mise가 관리합니다. Mise를 설치한 뒤 `mise install`을 실행하면 `mise.toml`에 고정된 Node.js 26.15.1과 Yarn 4.19.0이 설치됩니다.
 
 본 레포지토리를 포크하여 `src/contents/content.data.ts`를 수정하는 것으로 자신의 이력서 템플릿으로 사용이 가능합니다. 소스 코드는 MIT 라이선스로 공개되어 있으며, 이력서 콘텐츠와 이미지 등은 라이선스 대상에서 제외됩니다. 자세한 내용은 [라이선스](#라이선스) 섹션을 확인하세요.
 
