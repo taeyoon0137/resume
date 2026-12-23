@@ -6,12 +6,14 @@
 -->
 
 <!-- Hero Image -->
+
 <!--
   To replace the hero image, add resources/hero.png.
   For color-scheme-specific images, add resources/hero.light.png and resources/hero.dark.png.
   JPG files with the same names are also supported.
   Then run ./scripts/readme_update.sh to embed existing hero images into resources/readme-hero.svg.
 -->
+
 <p align="center">
   <a href="https://github.com/taeyoon0137/resume">
     <img src="./resources/readme-hero.svg" alt="resume hero image" width="100%" />
@@ -147,9 +149,8 @@ resume
 
 ## 📝 노트
 
-- [`@stylexjs/nextjs-plugin`](https://www.npmjs.com/package/@stylexjs/nextjs-plugin)은 지원 중단 상태지만 직접 보안 이슈는 없어 우선 유지합니다. 이후 Tailwind CSS 등 유지보수되는 도구로 전환을 검토 중입니다.
-- SWC/Babel 경고는 `.babelrc.js`를 제거하고 StyleX loader가 외부 Babel 설정을 읽지 않도록 처리했습니다.
-- [`postcss` Dependabot 경고](https://github.com/advisories/GHSA-qx2v-qp2m-jg93)는 Next.js 전이 의존성 업데이트가 없어 Yarn `resolutions`로 `8.5.15`를 강제했습니다. Next.js가 패치 버전을 직접 의존하면 이 resolution은 제거합니다.
+- 지원이 중단된 `@stylexjs/nextjs-plugin`은 공식 [`@stylexjs/postcss-plugin`](https://www.npmjs.com/package/@stylexjs/postcss-plugin)으로 교체했습니다. Tailwind CSS로 전환하는 방안은 검토 중입니다.
+- StyleX와 Babel 설정을 사용하므로 Next 빌드에서 SWC 관련 경고가 나올 수 있습니다.
 - 개발 환경에서 `/dev/error`에 접근하면 에러 페이지 UI를 미리 확인할 수 있습니다.
 
 <a id="투두"></a>
