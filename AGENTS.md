@@ -104,7 +104,7 @@ Mise가 `mise.toml`에 고정된 Node.js 26.15.1과 Yarn 4.19.0을 선택합니�
 
 변경 후 가능한 범위에서 아래를 실행합니다.
 
-- 문서 또는 지침만 변경한 경우: `git diff --check`
+- 문서 또는 지침만 변경한 경우: `yarn lint`, `git diff --check`
 - 코드, 콘텐츠, 설정 변경: `yarn lint`
 - route, build 설정, 의존성, 타입 영향 변경: `yarn build`
 - 의존성 또는 lockfile 변경: `yarn install --immutable`

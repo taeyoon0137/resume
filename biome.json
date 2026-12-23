@@ -4,6 +4,7 @@
     "includes": ["!.yarn", "!resources/lighthouse"]
   },
   "linter": {
+    "domains": { "next": "all" },
     "rules": {
       "suspicious": {
         "noUnknownAtRules": { "level": "error", "options": { "ignore": ["stylex"] } }
