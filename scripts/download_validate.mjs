@@ -33,8 +33,9 @@ const inAppBrowsers = [
   "Safari Line/26.19.0",
   "NAVER(inapp; search; 2100; 12.24.65; 15)",
   "DaumApps/8.4.2 DaumDevice/mobile",
+  "Mobile/15E148 WhatsApp/2.24.10.78",
 ];
-const previewBots = ["kakaotalk-scrap/1.0", "line-poker/1.0", "Yeti/1.1", "Daum/4.1"];
+const previewBots = ["kakaotalk-scrap/1.0", "line-poker/1.0", "Yeti/1.1", "Daum/4.1", "WhatsApp/2.23.20.0"];
 const misjudgedUserAgents = [
   ...inAppBrowsers.filter((userAgent) => OPEN_GRAPH_BOT_PATTERN.test(userAgent)),
   ...previewBots.filter((userAgent) => !OPEN_GRAPH_BOT_PATTERN.test(userAgent)),

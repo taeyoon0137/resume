@@ -14,4 +14,4 @@
  * `next.config.mjs`가 이 파일을 직접 불러오므로 다른 모듈을 가져오지 않습니다.
  */
 export const OPEN_GRAPH_BOT_PATTERN =
-  /ads-naver|applebot|baiduspider|bingbot|bot|crawl|daum\/|daumoa|discordbot|duckduckbot|facebookexternalhit|facebot|google-inspectiontool|googlebot|googleother|kakaotalk-scrap|line-poker|linkedinbot|preview|slackbot|slurp|spider|telegrambot|twitterbot|whatsapp|yeti|yandexbot/i;
+  /ads-naver|applebot|baiduspider|bingbot|bot|crawl|daum\/|daumoa|discordbot|duckduckbot|facebookexternalhit|facebot|google-inspectiontool|googlebot|googleother|kakaotalk-scrap|line-poker|linkedinbot|preview|slackbot|slurp|spider|telegrambot|twitterbot|^whatsapp\/|yeti|yandexbot/i;
