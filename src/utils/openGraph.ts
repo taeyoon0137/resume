@@ -1,15 +1,15 @@
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
 
+import { OPEN_GRAPH_BOT_PATTERN } from "@/constants/openGraph";
+
 import { openGraphImage, siteDescription, siteTitle, siteUrl } from "./createPageMetadata";
 
 import type { Metadata } from "next";
-
-import { OPEN_GRAPH_BOT_PATTERN } from "@/constants/openGraph";
 
 /**
  * ### 오픈그래프 설정

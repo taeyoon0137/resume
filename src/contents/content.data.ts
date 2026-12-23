@@ -1,11 +1,12 @@
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
- * The resume content defined in this file is excluded from the MIT
- * license and remains all rights reserved. See LICENSE for details.
  */
+
+// The resume content defined in this file is excluded from the MIT
+// license and remains all rights reserved. See LICENSE for details.
 
 import {
   img_activity_thumbnail_design_off,

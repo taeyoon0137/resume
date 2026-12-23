@@ -1,16 +1,16 @@
-"use client";
-
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
 
+"use client";
+
+import { useRouter } from "next/navigation";
 import { useContext, useEffect, useRef, useState } from "react";
 
 import * as stylex from "@stylexjs/stylex";
-import { useRouter } from "next/navigation";
 
 import { IsModalContext, ModalTitleIdContext } from "@/contexts";
 import { Icon, Text } from "@/elements";

@@ -1,5 +1,5 @@
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
@@ -13,8 +13,8 @@ import { icon } from "@/assets";
 
 import { colors } from "../../styles/variable/colors.stylex";
 
-import type { IconProps } from "./Icon.type";
 import type { StyleXVar } from "@stylexjs/stylex/lib/types/StyleXTypes";
+import type { IconProps } from "./Icon.type";
 
 /**
  * ### Icon

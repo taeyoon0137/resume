@@ -1,11 +1,11 @@
-"use client";
-
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
+
+"use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -20,8 +20,8 @@ import { siteTitle, siteUrl } from "@/utils";
 import { colors, darkTheme, lightTheme } from "../../styles/variable/colors.stylex";
 import { darkVisibility, lightVisibility } from "../../styles/variable/visibilities.stylex";
 
-import type { RootLayoutProps } from "./Root.type";
 import type { ResolvedThemeMode, ThemeMode } from "@/contexts";
+import type { RootLayoutProps } from "./Root.type";
 
 const THEME_STORAGE_KEY = "theme-mode";
 const profilePageId = `${siteUrl}/#profile`;

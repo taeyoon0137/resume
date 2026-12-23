@@ -1,12 +1,12 @@
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
 
-import type { Props } from "@/types";
 import type { StyleXVar } from "@stylexjs/stylex/lib/types/StyleXTypes";
+import type { Props } from "@/types";
 
 /**
  * ### IconProps
@@ -46,12 +46,4 @@ export interface IconProps extends Props<HTMLElement> {
  * 사용 가능한 아이콘 이름 목록입니다.
  */
 export type IconName =
-  | "chevron.left"
-  | "envelope.fill"
-  | "github"
-  | "globe"
-  | "link"
-  | "moon"
-  | "phone.fill"
-  | "star"
-  | "xmark";
+  "chevron.left" | "envelope.fill" | "github" | "globe" | "link" | "moon" | "phone.fill" | "star" | "xmark";

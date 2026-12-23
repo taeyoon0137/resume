@@ -1,26 +1,27 @@
-"use client";
-
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
 
+"use client";
+
+import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 import * as stylex from "@stylexjs/stylex";
-import Link from "next/link";
 
 import { trackEvent } from "@/api";
 import { ProjectItem, SectionHeader } from "@/components";
-import { content } from "@/contents";
 import { Icon, Separator, Tag, Text, TextInput } from "@/elements";
 import { useLiveContent } from "@/hooks";
 
 import { colors } from "../../../../styles/variable/colors.stylex";
 import { spaces } from "../../../../styles/variable/spaces.stylex";
+
+import type { content } from "@/contents";
 
 type ResumeProject = (typeof content.projects)[number];
 type IndexedProject = {
@@ -98,10 +99,16 @@ const ResumeProjectList = () => {
     // 진행 중이던 스크롤은 여기서 멈추고 애니메이션이 끝난 뒤 다시 시작합니다.
     window.scrollTo(0, scrollY);
 
-    list.animate([{ height, flexGrow }, { height: nextHeight, flexGrow: nextExpand ? 0 : 1 }], {
-      duration: 400,
-      easing: "ease-out",
-    });
+    list.animate(
+      [
+        { height, flexGrow },
+        { height: nextHeight, flexGrow: nextExpand ? 0 : 1 },
+      ],
+      {
+        duration: 400,
+        easing: "ease-out",
+      },
+    );
   }
 
   /**
@@ -127,9 +134,7 @@ const ResumeProjectList = () => {
     // 상단 고정 헤더에 가려지지 않도록 여백을 둡니다.
     const stickyOffset = window.matchMedia("(max-width: 640px)").matches ? 64 : 88;
     const top = target.getBoundingClientRect().top + window.scrollY - stickyOffset;
-    const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? "auto"
-      : "smooth";
+    const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
     window.scrollTo({ top: Math.max(top, 0), behavior });
   }
@@ -227,11 +232,7 @@ const ResumeProjectList = () => {
                   <Tag label={priorityButtonLabel} kind={showPriorityOnly ? "primary" : "secondary"} pressable />
                 </span>
                 <span aria-hidden="true" {...stylex.props(styles.priorityButtonIcon)}>
-                  <Icon
-                    name="star"
-                    size={18}
-                    fill={showPriorityOnly ? colors.contentInvertA1 : colors.contentGrayA1}
-                  />
+                  <Icon name="star" size={18} fill={showPriorityOnly ? colors.contentInvertA1 : colors.contentGrayA1} />
                 </span>
               </button>
             </div>

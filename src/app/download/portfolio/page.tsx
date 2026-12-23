@@ -1,16 +1,15 @@
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
 
+import { createPortfolioMetadata } from "@/app/download/portfolio/portfolioMetadata";
 import { regularDownloadLinks } from "@/configs";
 import { Portfolio } from "@/screens";
 
 import type { Metadata } from "next";
-
-import { createPortfolioMetadata } from "@/app/download/portfolio/portfolioMetadata";
 
 /**
  * ### metadata 프로퍼티

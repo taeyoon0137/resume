@@ -1,11 +1,11 @@
-"use client";
-
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
+
+"use client";
 
 import { useLayoutEffect, useMemo, useRef } from "react";
 
@@ -14,7 +14,7 @@ import * as stylex from "@stylexjs/stylex";
 import { Particle } from "./classes";
 
 import type { ParticleField, RGB } from "./classes";
-import type { GradientProps, CanvasConfig } from "./Gradient.type";
+import type { CanvasConfig, GradientProps } from "./Gradient.type";
 
 const SPEED_CYCLE_MS = 7000;
 const MIN_SPEED_RATIO = 1 / 3;

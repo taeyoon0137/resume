@@ -1,5 +1,5 @@
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
@@ -9,10 +9,10 @@ import "../styles/css/globals.css";
 import "@/contents/contents.validate";
 
 import { Root } from "@/screens";
-import { LayoutProps } from "@/types";
 import { openGraphImage, siteDescription, siteTitle, siteUrl, titleTemplate } from "@/utils";
 
 import type { Metadata, Viewport } from "next";
+import type { LayoutProps } from "@/types";
 
 /**
  * ### metadata 프로퍼티

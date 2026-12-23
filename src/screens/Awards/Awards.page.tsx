@@ -1,15 +1,15 @@
-"use client";
-
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
 
+"use client";
+
 import * as stylex from "@stylexjs/stylex";
 
-import { PageSheet, PageHeader, PageFooter, ReceivedItem } from "@/components";
+import { PageFooter, PageHeader, PageSheet, ReceivedItem } from "@/components";
 import { content } from "@/contents";
 import { Separator } from "@/elements";
 

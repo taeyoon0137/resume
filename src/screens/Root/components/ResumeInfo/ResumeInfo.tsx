@@ -1,16 +1,16 @@
-"use client";
-
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
 
+"use client";
+
+import Link from "next/link";
 import { Fragment } from "react";
 
 import * as stylex from "@stylexjs/stylex";
-import Link from "next/link";
 
 import { content } from "@/contents";
 import { Icon, Text } from "@/elements";
@@ -19,8 +19,8 @@ import { useLiveContent } from "@/hooks";
 import { colors } from "../../../../styles/variable/colors.stylex";
 import { spaces } from "../../../../styles/variable/spaces.stylex";
 
-import type { ResumeInfoProps } from "./ResumeInfo.type";
 import type { StyleXVar } from "@stylexjs/stylex/lib/types/StyleXTypes";
+import type { ResumeInfoProps } from "./ResumeInfo.type";
 
 /**
  * ### 이력서 정보

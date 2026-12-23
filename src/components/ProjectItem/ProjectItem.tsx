@@ -1,17 +1,17 @@
-"use client";
-
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
 
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
 import { memo } from "react";
 
 import * as stylex from "@stylexjs/stylex";
-import Image from "next/image";
-import Link from "next/link";
 
 import { Icon, Linkable, Tag, Text } from "@/elements";
 import { cleanText } from "@/utils";

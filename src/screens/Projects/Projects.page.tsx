@@ -1,17 +1,17 @@
-"use client";
-
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
 
+"use client";
+
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 
 import * as stylex from "@stylexjs/stylex";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 
 import { PageFooter, PageHeader, PageSheet, ProjectItem } from "@/components";
 import { Separator, Text, TextInput } from "@/elements";
@@ -21,8 +21,8 @@ import { cleanText } from "@/utils";
 import { colors } from "../../styles/variable/colors.stylex";
 import { spaces } from "../../styles/variable/spaces.stylex";
 
-import type { ProjectsPageProps } from "./Projects.type";
 import type { ChangeEvent } from "react";
+import type { ProjectsPageProps } from "./Projects.type";
 
 // 찾아볼 보조 검색어 목록입니다.
 // 한글 표기로 검색해도 영문 기술 스택을 안내하도록 매핑합니다.

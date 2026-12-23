@@ -1,16 +1,16 @@
-"use client";
-
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
 
+"use client";
+
+import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useContext, useEffect, useId, useLayoutEffect, useRef } from "react";
 
 import * as stylex from "@stylexjs/stylex";
-import { useRouter, useSearchParams } from "next/navigation";
 
 import { IsModalContext, IsModalOpenContext, ModalContext, ModalTitleIdContext } from "@/contexts";
 

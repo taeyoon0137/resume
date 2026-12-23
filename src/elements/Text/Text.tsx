@@ -1,11 +1,11 @@
-"use client";
-
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
+
+"use client";
 
 import { useContext } from "react";
 
@@ -15,8 +15,8 @@ import { TextContext } from "@/contexts";
 
 import { colors } from "../../styles/variable/colors.stylex";
 
-import type { TextProps } from "./Text.type";
 import type { StyleXVar } from "@stylexjs/stylex/lib/types/StyleXTypes";
+import type { TextProps } from "./Text.type";
 
 /**
  * ### Text

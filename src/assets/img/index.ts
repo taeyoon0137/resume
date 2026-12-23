@@ -1,5 +1,5 @@
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
@@ -27,7 +27,6 @@ export { default as img_project_thumbnail_whatssub_blog } from "./img_project_th
 export { default as img_project_thumbnail_whatssub_design_system } from "./img_project_thumbnail_whatssub_design_system.png";
 export { default as img_project_thumbnail_whatssub_figma_plugin } from "./img_project_thumbnail_whatssub_figma_plugin.png";
 export { default as img_project_thumbnail_whatssub_global } from "./img_project_thumbnail_whatssub_global.png";
-
 export { default as img_side_project_thumbnail_arch_dark } from "./img_side_project_thumbnail_arch_dark.png";
 export { default as img_side_project_thumbnail_arch_light } from "./img_side_project_thumbnail_arch_light.png";
 export { default as img_side_project_thumbnail_cc } from "./img_side_project_thumbnail_cc.png";
@@ -36,6 +35,5 @@ export { default as img_side_project_thumbnail_flow_dark } from "./img_side_proj
 export { default as img_side_project_thumbnail_flow_light } from "./img_side_project_thumbnail_flow_light.png";
 export { default as img_side_project_thumbnail_sdvd } from "./img_side_project_thumbnail_sdvd.png";
 export { default as img_side_project_thumbnail_stellar } from "./img_side_project_thumbnail_stellar.png";
-
 // Symbol
 export { default as TaeyoonSymbol } from "./taeyoon_symbol.svg";

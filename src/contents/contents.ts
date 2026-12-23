@@ -1,5 +1,5 @@
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
@@ -231,7 +231,10 @@ function getJob(companies: ContentCompany[], now: Date) {
         currComp.jobs.reduce((prevJobDuration, currJob) => {
           // 현직인 경우, 기준 날짜까지의 기간으로 계산
           if (currJob.still) {
-            return prevJobDuration + getJobMonthLength(currJob.startYear, currJob.startMonth, now.getFullYear(), now.getMonth() + 1);
+            return (
+              prevJobDuration +
+              getJobMonthLength(currJob.startYear, currJob.startMonth, now.getFullYear(), now.getMonth() + 1)
+            );
           }
 
           // 데이터 확인
@@ -239,7 +242,10 @@ function getJob(companies: ContentCompany[], now: Date) {
             throw new Error(`직장 정보가 올바르지 않습니다. 업무 종료 년월 혹은 현직 여부를 확인해주세요. ${currJob}`);
 
           // 현직이 아닌 경우, 종료일까지의 기간으로 계산
-          return prevJobDuration + getJobMonthLength(currJob.startYear, currJob.startMonth, currJob.endYear, currJob.endMonth);
+          return (
+            prevJobDuration +
+            getJobMonthLength(currJob.startYear, currJob.startMonth, currJob.endYear, currJob.endMonth)
+          );
         }, 0)
       );
     }, 0),

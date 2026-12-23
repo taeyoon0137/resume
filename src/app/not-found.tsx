@@ -1,5 +1,5 @@
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
@@ -30,10 +30,7 @@ export const metadata: Metadata = {
  */
 const NotFoundPage = () => {
   return (
-    <PageEmpty
-      title="페이지를 찾을 수 없어요"
-      description="요청하신 페이지가 사라졌거나 주소가 잘못된 것 같아요."
-    />
+    <PageEmpty title="페이지를 찾을 수 없어요" description="요청하신 페이지가 사라졌거나 주소가 잘못된 것 같아요." />
   );
 };
 

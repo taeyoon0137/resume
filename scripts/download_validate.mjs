@@ -1,5 +1,5 @@
 /**
- * Copyright 2026 Taeyoon Lee. All Rights Reserved.
+ * Copyright 2026 Taeyoon Lee. All rights reserved.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
@@ -11,7 +11,9 @@ import { resolve } from "node:path";
 import { regularDownloadLinks, specificDownloadLinks } from "../src/configs/download.ts";
 
 const downloadFilePaths = [
-  ...new Set([...Object.values(regularDownloadLinks), ...Object.values(specificDownloadLinks)].map((link) => link.filePath)),
+  ...new Set(
+    [...Object.values(regularDownloadLinks), ...Object.values(specificDownloadLinks)].map((link) => link.filePath),
+  ),
 ];
 const invalidDownloadFilePaths = downloadFilePaths.filter((filePath) => !filePath.startsWith("/files/"));
 const missingDownloadFilePaths = downloadFilePaths.filter((filePath) => !existsSync(resolve("public", `.${filePath}`)));
