@@ -11,6 +11,7 @@
  * 이름을 붙여 자주 사용되는 링크 목록입니다.
  */
 const namedLinks: Record<string, string> = {
+  inedit: "https://brandazine.com",
   vendit: "https://www.vendit.co.kr",
   whatssub: "https://whatssub.co",
   resume: "https://resume.taeyoon.xyz",

@@ -88,18 +88,18 @@ const visualPortfolioOpenGraph = {
  */
 export const regularDownloadLinks: Record<string, DownloadLink> = {
   "/download/portfolio": {
-    filePath: "/files/portfolio_20260610.pdf",
-    fileName: "Portfolio – Taeyoon Lee 2026_20260610.pdf",
+    filePath: "/files/portfolio_20261223.pdf",
+    fileName: "Portfolio – Taeyoon Lee 2026_20261223.pdf",
     openGraph: portfolioOpenGraph,
   },
   "/download/portfolio-product": {
-    filePath: "/files/portfolio_20260610.pdf",
-    fileName: "Portfolio – Taeyoon Lee 2026_20260610.pdf",
+    filePath: "/files/portfolio_20261223.pdf",
+    fileName: "Portfolio – Taeyoon Lee 2026_20261223.pdf",
     openGraph: portfolioOpenGraph,
   },
   "/download/portfolio-visual": {
-    filePath: "/files/visual-portfolio_20260713.pdf",
-    fileName: "Visual Portfolio – Taeyoon Lee 2026_20260713.pdf",
+    filePath: "/files/visual-portfolio_20261223.pdf",
+    fileName: "Visual Portfolio – Taeyoon Lee 2026_20261223.pdf",
     openGraph: visualPortfolioOpenGraph,
   },
 };
@@ -123,6 +123,21 @@ export const specificDownloadLinks: Record<string, DownloadLink> = {
   "/download/portfolio-visual/20260713": {
     filePath: "/files/visual-portfolio_20260713.pdf",
     fileName: "Visual Portfolio – Taeyoon Lee 2026_20260713.pdf",
+    openGraph: visualPortfolioOpenGraph,
+  },
+  "/download/portfolio/20261223": {
+    filePath: "/files/portfolio_20261223.pdf",
+    fileName: "Portfolio – Taeyoon Lee 2026_20261223.pdf",
+    openGraph: portfolioOpenGraph,
+  },
+  "/download/portfolio-product/20261223": {
+    filePath: "/files/portfolio_20261223.pdf",
+    fileName: "Portfolio – Taeyoon Lee 2026_20261223.pdf",
+    openGraph: portfolioOpenGraph,
+  },
+  "/download/portfolio-visual/20261223": {
+    filePath: "/files/visual-portfolio_20261223.pdf",
+    fileName: "Visual Portfolio – Taeyoon Lee 2026_20261223.pdf",
     openGraph: visualPortfolioOpenGraph,
   },
 };
