@@ -27,14 +27,14 @@ export type PageProps<T extends string[] = string[], K = T[number]> = DynamicRou
  * slug 설정에 따라 다른 프로퍼티를 정의할 수 있습니다.
  */
 export type DynamicRoutingProps<T extends string[] = string[], K = T[number]> = T extends never
-  ? {}
+  ? Record<never, never>
   : K extends `${string}[[...${infer R}]]${string}`
     ? { [key in R]?: string[] }
     : K extends `${string}[...${infer R}]${string}`
       ? { [key in R]: string[] }
       : K extends `${string}[${infer R}]${string}`
         ? { [key in R]: string }
-        : {};
+        : Record<never, never>;
 
 /**
  * ### ParallelRouting 프로퍼티
@@ -42,7 +42,7 @@ export type DynamicRoutingProps<T extends string[] = string[], K = T[number]> = 
  * 병렬 라우팅을 위한 프로퍼티를 정의합니다.
  */
 export type ParallelRoutingProps<T extends string[] = string[], K = T[number]> = T extends never
-  ? {}
+  ? Record<never, never>
   : K extends `@${infer R}`
     ? { [key in R]: React.ReactNode }
-    : {};
+    : Record<never, never>;

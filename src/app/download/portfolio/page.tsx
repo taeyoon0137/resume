@@ -19,7 +19,7 @@ import { createPortfolioMetadata } from "@/app/download/portfolio/portfolioMetad
  */
 export const metadata: Metadata = createPortfolioMetadata(
   "/download/portfolio",
-  regularDownloadLinks["/download/portfolio"].openGraph,
+  regularDownloadLinks["/download/portfolio"]?.openGraph,
 );
 
 /**

@@ -22,7 +22,7 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function TextInpu
   const inputRef = useRef<HTMLInputElement>(null);
 
   // 외부 ref 전달
-  useImperativeHandle(ref, () => inputRef.current!);
+  useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
 
   /**
    * 인풋이 포커스 되었을 때의 동작을 처리합니다.

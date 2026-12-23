@@ -10,7 +10,7 @@ import { regularDownloadLinks, specificDownloadLinks } from "@/configs";
 const portfolioRegularDownloadPath = "/download/portfolio";
 const portfolioLink = regularDownloadLinks[portfolioRegularDownloadPath];
 const portfolioSpecificDownloadPath = Object.entries(specificDownloadLinks).find(
-  ([path, link]) => path.startsWith(`${portfolioRegularDownloadPath}/`) && link.filePath === portfolioLink.filePath,
+  ([path, link]) => path.startsWith(`${portfolioRegularDownloadPath}/`) && link.filePath === portfolioLink?.filePath,
 )?.[0];
 
 if (!portfolioSpecificDownloadPath) {

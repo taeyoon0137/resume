@@ -5,21 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 
-import ts from "typescript";
+import { regularDownloadLinks, specificDownloadLinks } from "../src/configs/download.ts";
 
-const downloadConfigPath = resolve("src", "configs", "download.ts");
-const downloadConfigSource = readFileSync(downloadConfigPath, "utf8");
-const downloadConfigCode = ts.transpileModule(downloadConfigSource, {
-  compilerOptions: {
-    module: ts.ModuleKind.ESNext,
-    target: ts.ScriptTarget.ESNext,
-  },
-}).outputText;
-const downloadConfigUrl = `data:text/javascript;base64,${Buffer.from(downloadConfigCode).toString("base64")}`;
-const { regularDownloadLinks, specificDownloadLinks } = await import(downloadConfigUrl);
 const downloadFilePaths = [
   ...new Set([...Object.values(regularDownloadLinks), ...Object.values(specificDownloadLinks)].map((link) => link.filePath)),
 ];

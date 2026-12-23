@@ -10,6 +10,8 @@ import { useEffect, useState } from "react";
 import { content, createLiveContent } from "@/contents";
 
 /**
+ * ### useLiveContent
+ *
  * 날짜 의존 값을 최신으로 유지하는 콘텐츠를 반환합니다.
  * 서버 렌더와 첫 클라이언트 렌더는 빌드 시점 기준의 {@link content}를 사용해
  * hydration 불일치를 피하고, 마운트 이후 현재 날짜로 다시 계산합니다.

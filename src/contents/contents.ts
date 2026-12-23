@@ -21,6 +21,8 @@ import type {
 } from "./contents.type";
 
 /**
+ * ### 소속 정보
+ *
  * 프로젝트의 소속 정보를 저장합니다.
  * 콘텐츠를 다시 계산할 때 같은 소속의 객체를 재사용해, 내용이 바뀌지 않은 프로젝트는 다시 렌더링하지 않습니다.
  */
@@ -37,6 +39,8 @@ export const content = createContent(contentData, buildDate);
 let latestContent = { month: getMonthKey(buildDate), content };
 
 /**
+ * ### 현재 날짜 기준 콘텐츠 반환
+ *
  * 현재 날짜 기준으로 다시 계산한 콘텐츠를 반환합니다.
  * 마운트 이후 날짜 의존 값을 갱신할 때 사용합니다.
  * 날짜에 따라 달라지는 값은 연도와 월만으로 계산하므로, 같은 달에는 앞서 계산한 콘텐츠를 그대로 반환합니다.
@@ -53,6 +57,8 @@ export function createLiveContent(now: Date) {
 }
 
 /**
+ * ### 연월 키 반환
+ *
  * 연도와 월이 같은 날짜는 같은 숫자로 변환합니다.
  *
  * @param date 기준 날짜
@@ -63,6 +69,8 @@ function getMonthKey(date: Date): number {
 }
 
 /**
+ * ### 콘텐츠 생성
+ *
  * 원본 콘텐츠를 이력서 렌더링을 위한 형태로 가공하여 반환합니다.
  * 이 데이터를 기반으로 이력서를 생성합니다.
  *
@@ -101,6 +109,8 @@ function createContent(data: ContentData, now: Date) {
 }
 
 /**
+ * ### 재직 개월 수 반환
+ *
  * 시작월과 종료월을 모두 포함한 재직 개월 수를 반환합니다.
  *
  * @param startYear 시작 연도입니다.
@@ -114,6 +124,8 @@ function getJobMonthLength(startYear: number, startMonth: number, endYear: numbe
 }
 
 /**
+ * ### 프로젝트 개월 수 반환
+ *
  * 시작월부터 종료월까지 경과한 프로젝트 개월 수를 반환합니다.
  * 같은 월에 시작하고 종료한 프로젝트도 최소 1개월로 계산합니다.
  *
@@ -128,6 +140,8 @@ function getProjectMonthLength(startYear: number, startMonth: number, endYear: n
 }
 
 /**
+ * ### 월 차이 반환
+ *
  * 두 연월 사이의 월 차이를 반환합니다.
  *
  * @param startYear 시작 연도입니다.
@@ -141,6 +155,8 @@ function getMonthDifference(startYear: number, startMonth: number, endYear: numb
 }
 
 /**
+ * ### 기본 정보 반환
+ *
  * 이력서의 기본 정보를 반환합니다.
  * copyright의 `{year}` placeholder를 기준 날짜의 연도로 치환합니다.
  *
@@ -159,6 +175,8 @@ function getInfo(data: ContentData | undefined, now: Date) {
 }
 
 /**
+ * ### 스타일 설정 반환
+ *
  * 이력서 스타일 설정을 반환합니다.
  *
  * @param style {@link ContentStyle}
@@ -171,6 +189,8 @@ function getStyle(style?: ContentStyle) {
 }
 
 /**
+ * ### 최근 직책 및 직무 정보 반환
+ *
  * 최근 직책 및 직무 정보를 반환합니다.
  *
  * @param companies {@link ContentCompany}
@@ -181,10 +201,11 @@ function getJob(companies: ContentCompany[], now: Date) {
   // 직무 정보 불러옴
   const recentCompany = companies[0];
   const firstCompany = companies[companies.length - 1];
-  const recentJob = recentCompany.jobs[0];
-  const firstJob = firstCompany.jobs[firstCompany.jobs.length - 1];
+  const recentJob = recentCompany?.jobs[0];
+  const firstJob = firstCompany?.jobs[firstCompany.jobs.length - 1];
 
   // 데이터 확인
+  if (!recentCompany || !recentJob || !firstJob) throw new Error("직장 정보가 없습니다. 회사와 직무를 확인해주세요.");
   if (!(recentJob.still || (recentJob.endYear && recentJob.endMonth)))
     throw new Error("최근 직장 정보가 올바르지 않습니다. 업무 종료 년월 혹은 현직 여부를 확인해주세요.");
 
@@ -235,6 +256,8 @@ function getJob(companies: ContentCompany[], now: Date) {
 }
 
 /**
+ * ### 연락처 목록 반환
+ *
  * 연락처 목록을 반환합니다.
  * 타입에 따라 연락처를 구분하여 반환합니다.
  *
@@ -272,12 +295,17 @@ function getContacts(contacts: ContentContact[][]) {
             icon: "github",
             link: `https://github.com/${contact.value}`,
           } as const;
+
+        default:
+          return contact.type satisfies never;
       }
     });
   });
 }
 
 /**
+ * ### 테크 스택 목록 반환
+ *
  * 테크 스택 목록을 반환합니다.
  * 별도의 처리는 수행하지 않으나, 추후 구조를 맞출 것을 감안하여 함수로 분리합니다.
  *
@@ -289,18 +317,8 @@ function getTechStacks(techStacks: string[]) {
 }
 
 /**
- * 반환할 회사 목록을 정의합니다.
- * reduce 함수가 중첩되어 있어, 타입을 강제합니다.
- */
-interface PolyFillJob {
-  company: string | undefined;
-  roles: string[];
-  period: string;
-  duration: string;
-  link: string | undefined;
-}
-
-/**
+ * ### 회사 목록 반환
+ *
  * 회사 목록을 반환합니다.
  *
  * @param companies {@link ContentCompany}[]
@@ -308,32 +326,28 @@ interface PolyFillJob {
  * @returns 회사 목록
  */
 function getCompanies(companies: ContentCompany[], now: Date) {
-  return companies.reduce((prev: PolyFillJob[], curr) => {
-    return [
-      ...prev,
-      ...curr.jobs.reduce((prevJob: PolyFillJob[], currJob, i) => {
-        const duration = currJob.still
-          ? getJobMonthLength(currJob.startYear, currJob.startMonth, now.getFullYear(), now.getMonth() + 1)
-          : getJobMonthLength(currJob.startYear, currJob.startMonth, currJob.endYear, currJob.endMonth);
+  return companies.flatMap(({ company, link, jobs }) =>
+    jobs.map((job, i) => {
+      const duration = job.still
+        ? getJobMonthLength(job.startYear, job.startMonth, now.getFullYear(), now.getMonth() + 1)
+        : getJobMonthLength(job.startYear, job.startMonth, job.endYear, job.endMonth);
 
-        return [
-          ...prevJob,
-          {
-            company: i === 0 ? curr.company : undefined,
-            roles: currJob.roles,
-            period: currJob.still
-              ? `${currJob.startYear}년 ${currJob.startMonth}월 ~`
-              : `${currJob.startYear}년 ${currJob.startMonth}월 ~ ${currJob.endYear}년 ${currJob.endMonth}월`,
-            duration: formatMonthLength(duration),
-            link: curr.link,
-          },
-        ];
-      }, []),
-    ];
-  }, []);
+      return {
+        company: i === 0 ? company : undefined,
+        roles: job.roles,
+        period: job.still
+          ? `${job.startYear}년 ${job.startMonth}월 ~`
+          : `${job.startYear}년 ${job.startMonth}월 ~ ${job.endYear}년 ${job.endMonth}월`,
+        duration: formatMonthLength(duration),
+        link,
+      };
+    }),
+  );
 }
 
 /**
+ * ### 학력 목록 반환
+ *
  * 학력 목록을 반환합니다.
  * 학교, 전공, 기간을 반환합니다.
  *
@@ -355,6 +369,8 @@ function getSchools(schools: ContentSchool[]) {
 }
 
 /**
+ * ### 수상 내역 목록 반환
+ *
  * 수상 내역 목록을 반환합니다.
  *
  * @param awards {@link ContentAward}[]
@@ -374,6 +390,8 @@ function getAwards(awards: ContentAward[]) {
 }
 
 /**
+ * ### 자격증 목록 반환
+ *
  * 자격증 목록을 반환합니다.
  *
  * @param licenses {@link ContentLicense}[]
@@ -391,6 +409,8 @@ function getLicenses(licenses: ContentLicense[]) {
 }
 
 /**
+ * ### 프로젝트 목록 반환
+ *
  * 프로젝트 목록을 반환합니다.
  *
  * @param projects {@link ContentProject}[]
@@ -428,6 +448,8 @@ function getProjects(projects: ContentProject[], now: Date) {
 }
 
 /**
+ * ### 프로젝트 소속 반환
+ *
  * 프로젝트 소속의 표시 이름과 링크를 반환합니다.
  *
  * @param organization 프로젝트에 등록된 소속 이름
@@ -449,6 +471,8 @@ function getOrganization(organization?: string) {
 }
 
 /**
+ * ### 시작월과 종료월 일치 여부 확인
+ *
  * 프로젝트 시작월과 종료월이 같은지 확인합니다.
  *
  * @param project {@link ContentProject}
@@ -459,6 +483,8 @@ function isSameProjectMonth(project: ContentProject): boolean {
 }
 
 /**
+ * ### 프로젝트 기간 텍스트 반환
+ *
  * 프로젝트 기간 텍스트를 반환합니다.
  *
  * @param project {@link ContentProject}
@@ -475,6 +501,8 @@ function getProjectPeriod(project: ContentProject): string {
 }
 
 /**
+ * ### 프로젝트 진행 기간 텍스트 반환
+ *
  * 프로젝트 진행 기간 텍스트를 반환합니다.
  * 단일 월 또는 1개월 이하의 프로젝트에 주 단위 기간이 있으면 주 단위로 표시합니다.
  *

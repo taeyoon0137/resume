@@ -44,7 +44,7 @@ const PageHeader = ({ title, below, style, ...props }: PageHeaderProps) => {
    * @returns - 클린업 함수
    */
   function assignObserver(): () => void {
-    const observer = new IntersectionObserver(([e]) => setSticky(e.intersectionRatio < 1), { threshold: [1] });
+    const observer = new IntersectionObserver(([e]) => setSticky(!!e && e.intersectionRatio < 1), { threshold: [1] });
     if (headerRef.current) observer.observe(headerRef.current);
     return () => observer.disconnect();
   }

@@ -18,13 +18,25 @@ import { OPEN_GRAPH_BOT_PATTERN } from "@/constants/openGraph";
  * 생략한 필드는 사이트 기본값을 사용합니다.
  */
 export interface OpenGraphConfig {
-  /** 링크 프리뷰 이미지 URL입니다. */
+  /**
+   * ### 이미지 URL
+   *
+   * 링크 프리뷰 이미지 URL입니다.
+   */
   image?: string;
 
-  /** 링크 프리뷰 제목입니다. */
+  /**
+   * ### 제목
+   *
+   * 링크 프리뷰 제목입니다.
+   */
   title?: string;
 
-  /** 링크 프리뷰 설명입니다. */
+  /**
+   * ### 설명
+   *
+   * 링크 프리뷰 설명입니다.
+   */
   description?: string;
 }
 

@@ -116,7 +116,7 @@ const ResumeContact = () => {
     <nav {...stylex.props(styles.linkListContainer)}>
       <ul {...stylex.props(styles.linkList)}>
         {content.contacts.map((contactGroup) => (
-          <li key={contactGroup[0].type + contactGroup[0].value}>
+          <li key={contactGroup.map((contact) => contact.value).join()}>
             <ul {...stylex.props(styles.linkGroup)}>
               {contactGroup.map((contact) => (
                 <li key={contact.type + contact.value}>

@@ -20,6 +20,7 @@ import { colors } from "../../styles/variable/colors.stylex";
 import { spaces } from "../../styles/variable/spaces.stylex";
 import { visibilities } from "../../styles/variable/visibilities.stylex";
 
+import type { ImageProps } from "next/image";
 import type { ProjectItemProps } from "./ProjectItem.type";
 
 /**
@@ -107,7 +108,7 @@ const ProjectItem = ({
    * @param style - 테마에 따라 이미지를 표시하거나 숨기는 스타일
    * @returns 썸네일 이미지
    */
-  function renderThumbnail(image: any, style?: stylex.StyleXStyles): React.ReactNode {
+  function renderThumbnail(image: ImageProps["src"], style?: stylex.StyleXStyles): React.ReactNode {
     return (
       <Image
         src={image}
@@ -179,7 +180,7 @@ const ProjectItem = ({
       {thumbnail && (
         <figure {...stylex.props(styles.thumbnail)}>
           {/* 테마를 바꾸거나 인쇄할 때 빈칸이 생기지 않도록 visibility로 숨긴 이미지도 미리 로드합니다. */}
-          {thumbnail.dark ? (
+          {typeof thumbnail === "object" && "dark" in thumbnail ? (
             <>
               {renderThumbnail(thumbnail.light, styles.lightOnly)}
               {renderThumbnail(thumbnail.dark, styles.darkOnly)}

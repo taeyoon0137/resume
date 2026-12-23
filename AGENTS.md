@@ -64,6 +64,7 @@
 
 - 기존 컴포넌트 구조를 유지합니다. 새 컴포넌트가 필요하면 기존 패턴처럼 디렉터리 안에 구현 파일, 타입 파일, `index.ts`를 둡니다.
 - import alias는 `tsconfig.json`의 `@/*` 경로를 따릅니다.
+- 린트, 포맷, 타입 검사 규칙은 `@taeyoon0137/configs`를 확장해서 사용합니다. `biome.json`과 `tsconfig.json`에는 이 프로젝트에만 필요한 설정을 둡니다.
 - 콘텐츠 수정은 가능하면 `src/contents/content.data.ts`와 관련 타입을 먼저 확인합니다.
 - UI 변경은 `src/screens`, `src/components`, `src/elements`, `src/styles`의 기존 책임 분리를 따릅니다.
 - SVG를 React 컴포넌트로 가져오는 경로는 `next.config.mjs`의 `@svgr/webpack` 설정을 고려합니다.
@@ -92,6 +93,7 @@ Mise가 `mise.toml`에 고정된 Node.js 26.15.1과 Yarn 4.19.0을 선택합니�
 - 의존성 설치: `yarn install`
 - 개발 서버: `yarn dev`
 - 린트: `yarn lint`
+- 자동 정리: `yarn format`
 - 프로덕션 빌드: `yarn build`
 - 프로덕션 서버: `yarn start`
 - Next 빌드 캐시 삭제: `yarn clean`
@@ -114,9 +116,6 @@ Mise가 `mise.toml`에 고정된 Node.js 26.15.1과 Yarn 4.19.0을 선택합니�
 2026-08-25 의존성 보안 조치에서는 GitHub Dependabot 취약점을 패치 버전으로 갱신하고, 폐기된 `@stylexjs/nextjs-plugin`을 공식 `@stylexjs/postcss-plugin` 경로로 교체했습니다.
 
 - `@stylexjs/nextjs-plugin`과 취약한 PostCSS 버전을 강제하던 기존 `resolutions`는 다시 추가하지 않습니다. StyleX는 `babel.config.js`, `postcss.config.js`, 전역 CSS의 `@stylex` 지시문을 함께 유지합니다.
-- `yarn npm audit --all --recursive`가 보고하는 `eslint@9.39.5` 지원 종료 알림은 GitHub 보안 advisory가 아닙니다. 현재 `eslint-config-taeyoon@0.2.2`, `eslint-plugin-import@2.32.0`, `eslint-plugin-react@7.37.5`의 peer 범위가 ESLint 10을 지원하지 않으므로 ESLint 9의 최신 패치를 유지합니다.
-- TypeScript 7은 현재 `typescript-eslint`가 지원하지 않으므로 TypeScript 6의 최신 패치를 유지합니다.
-- 위 도구들이 새 major를 공식 지원하면 ESLint와 `@eslint/js`, TypeScript와 `@typescript-eslint/*`를 각각 함께 갱신한 뒤 `yarn install --immutable`, 보안 감사, 린트, 빌드를 실행합니다. 지원 종료 알림까지 해소되면 이 후속 조치에서 해당 제한을 제거합니다.
 
 ## 툴체인 운영
 

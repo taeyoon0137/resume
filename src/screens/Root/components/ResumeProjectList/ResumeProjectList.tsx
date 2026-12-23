@@ -91,7 +91,7 @@ const ResumeProjectList = () => {
 
     // 변경 후의 높이를 바로 측정할 수 있도록 목록의 펼침 상태를 DOM에 먼저 반영합니다.
     flushSync(() => setExpand(nextExpand));
-    list.getAnimations().forEach((animation) => animation.cancel());
+    for (const animation of list.getAnimations()) animation.cancel();
     const nextHeight = nextExpand ? window.getComputedStyle(list).height : "0px";
 
     // 목록 높이가 바뀌기 전의 스크롤 위치로 되돌립니다.

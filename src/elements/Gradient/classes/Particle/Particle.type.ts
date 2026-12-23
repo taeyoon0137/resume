@@ -6,6 +6,13 @@
  */
 
 /**
+ * ### RGB 색상
+ *
+ * 빨강, 초록, 파랑을 차례로 담은 색상입니다.
+ */
+export type RGB = [red: number, green: number, blue: number];
+
+/**
  * ### 입자를 그릴 영역
  *
  * 입자를 그릴 축소된 픽셀 배열과 각 픽셀이 화면에서 차지하는 크기를 정의합니다.
@@ -84,7 +91,7 @@ export interface IParticle {
    *
    * @private
    */
-  rgb: number[];
+  rgb: RGB;
 
   /**
    * ### x축 속도
@@ -114,6 +121,8 @@ export interface IParticle {
   sinValue: number;
 
   /**
+   * ### 입자 이동
+   *
    * 입자를 움직입니다.
    *
    * @param canvasWidth - 캔버스 너비
@@ -123,6 +132,8 @@ export interface IParticle {
   move(canvasWidth: number, canvasHeight: number, speedRatio: number): void;
 
   /**
+   * ### 입자 그리기
+   *
    * 입자를 그립니다.
    *
    * @param field - 입자를 그릴 영역

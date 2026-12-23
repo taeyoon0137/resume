@@ -13,7 +13,7 @@ import type { Metadata } from "next";
 
 import { createPortfolioMetadata } from "@/app/download/portfolio/portfolioMetadata";
 
-const portfolioLink = simpleDownloadLinks.portfolio;
+const { portfolio: portfolioLink } = simpleDownloadLinks;
 
 /**
  * ### metadata 프로퍼티
@@ -22,7 +22,7 @@ const portfolioLink = simpleDownloadLinks.portfolio;
  */
 export const metadata: Metadata = createPortfolioMetadata(
   "/portfolio",
-  usesDestinationOpenGraph(portfolioLink.openGraph) ? undefined : portfolioLink.openGraph,
+  usesDestinationOpenGraph(portfolioLink?.openGraph) ? undefined : portfolioLink?.openGraph,
 );
 
 /**

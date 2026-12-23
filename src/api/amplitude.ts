@@ -17,6 +17,8 @@ import type * as AmplitudeSdk from "@amplitude/analytics-browser";
 const AMPLITUDE_API_KEY = process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY;
 
 /**
+ * ### Amplitude SDK
+ *
  * 초기화된 SDK를 반환하는 Promise입니다.
  * 개발 환경의 StrictMode 등으로 effect가 중복 실행되어도
  * SDK가 두 번 초기화되지 않도록 합니다.
@@ -42,6 +44,8 @@ export function initAmplitude(): void {
 }
 
 /**
+ * ### Amplitude 불러오기
+ *
  * SDK를 불러와 초기화합니다.
  *
  * @param apiKey Amplitude 프로젝트의 API 키입니다.

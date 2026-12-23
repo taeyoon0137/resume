@@ -85,7 +85,8 @@ ${badgeBlock}
 | `yarn dev`     | `.next`를 삭제한 뒤 Next 개발 서버를 실행합니다.                                                  |
 | `yarn build`   | `.next`를 삭제한 뒤 프로덕션 빌드를 실행합니다.                                                   |
 | `yarn start`   | Next 프로덕션 서버를 실행합니다.                                                                  |
-| `yarn lint`    | ESLint로 프로젝트를 검사합니다.                                                                   |
+| `yarn lint`    | Biome과 Remark로 프로젝트를 검사합니다.                                                           |
+| `yarn format`  | Biome과 Remark로 파일을 고칩니다.                                                                 |
 | `yarn clean`   | Next 빌드 캐시인 `.next`를 삭제합니다.                                                            |
 | `yarn readme`  | `resources/README.preset.md`를 기준으로 `README.md`와 `resources/readme-hero.svg`를 재생성합니다. |
 

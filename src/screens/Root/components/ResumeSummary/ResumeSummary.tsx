@@ -61,6 +61,8 @@ const ResumeSummary = ({ style }: ResumeSummaryProps) => {
 };
 
 /**
+ * ### 회사 경력 렌더링
+ *
  * 회사 경력을 렌더링합니다.
  *
  * @param companies 렌더링할 회사 경력 목록
@@ -93,6 +95,8 @@ function renderCompanies(companies: (typeof content)["companies"]) {
 }
 
 /**
+ * ### 학력 렌더링
+ *
  * 학력을 렌더링합니다.
  */
 function renderSchools() {
@@ -104,6 +108,8 @@ function renderSchools() {
 }
 
 /**
+ * ### 수상 내역 렌더링
+ *
  * 수상 내역을 렌더링합니다.
  */
 function renderAwards() {
@@ -128,6 +134,8 @@ function renderAwards() {
 }
 
 /**
+ * ### 자격증 렌더링
+ *
  * 자격증을 렌더링합니다.
  */
 function renderLicenses() {

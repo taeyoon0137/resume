@@ -1,0 +1,13 @@
+{
+  "extends": ["@taeyoon0137/configs/biome", "@taeyoon0137/configs/biome/react", "@taeyoon0137/configs/biome/comments"],
+  "files": {
+    "includes": ["!.yarn", "!resources/lighthouse"]
+  },
+  "linter": {
+    "rules": {
+      "suspicious": {
+        "noUnknownAtRules": { "level": "error", "options": { "ignore": ["stylex"] } }
+      }
+    }
+  }
+}

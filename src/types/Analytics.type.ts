@@ -17,35 +17,35 @@ export interface AnalyticsEventMap {
    *
    * 이력서 전체 내용을 펼쳐서 본 경우입니다.
    */
-  ['All Resume Revealed']: never;
+  "All Resume Revealed": never;
 
   /**
    * ### 모든 항목 숨김 활성화
    *
    * 이력서 전체 내용을 접어서 본 경우입니다.
    */
-  ['All Resume Hidden']: never;
+  "All Resume Hidden": never;
 
   /**
    * ### 링크 클릭
    *
    * 이력서 내의 링크를 클릭한 경우입니다.
    */
-  ['Link Clicked']: Pick<AnalyticsParametersMap, 'URL' | 'Text'>;
+  "Link Clicked": Pick<AnalyticsParametersMap, 'URL' | 'Text'>;
 
   /**
    * ### 버튼 클릭
    *
    * 특정 버튼을 클릭한 경우입니다.
    */
-  ['Button Clicked']: Pick<AnalyticsParametersMap, 'Text'>
+  "Button Clicked": Pick<AnalyticsParametersMap, 'Text'>
 
   /**
    * ### 파일 다운로드
    *
    * 다운로드 페이지에서 파일 다운로드를 시작한 경우입니다.
    */
-  ['File Downloaded']: Pick<AnalyticsParametersMap, 'URL'>;
+  "File Downloaded": Pick<AnalyticsParametersMap, 'URL'>;
 };
 
 /**

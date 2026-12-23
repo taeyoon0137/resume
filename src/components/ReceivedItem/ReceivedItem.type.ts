@@ -5,6 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import type { ImageProps } from "next/image";
 import type { Props } from "@/types";
 
 /**
@@ -46,5 +47,5 @@ export interface ReceivedItemProps extends Props<HTMLDivElement, "title" | "chil
    *
    * 썸네일 이미지입니다.
    */
-  thumbnail?: any;
+  thumbnail?: ImageProps["src"];
 }

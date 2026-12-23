@@ -28,7 +28,6 @@ const GlobalError = () => {
           페이지를 표시하는 중 오류가 발생했어요. 새로고침 후에도 문제가 계속되면 잠시 후 다시 방문해 주세요.
         </p>
         {/* RootLayout이 실패한 최후 fallback이므로 next/link 대신 일반 anchor를 사용합니다. */}
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/" style={buttonStyle}>
           홈으로 돌아가기
         </a>

@@ -76,6 +76,8 @@ interface CreatePageMetadataOptions {
 }
 
 /**
+ * ### 서브 페이지 메타데이터 생성
+ *
  * 서브 페이지의 메타데이터를 생성합니다.
  * 루트 layout의 openGraph가 통째로 교체되어 이미지가 누락되지 않도록
  * 오픈 그래프와 트위터 카드 필드를 모두 채워서 반환합니다.

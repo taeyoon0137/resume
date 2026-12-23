@@ -12,4 +12,12 @@ declare global {
     const component: FC<SVGProps<SVGSVGElement>>;
     export default component;
   }
+
+  namespace NodeJS {
+    interface ProcessEnv {
+      NEXT_PUBLIC_AMPLITUDE_API_KEY?: string;
+      NEXT_PUBLIC_BUILD_DATE?: string;
+      NEXT_PUBLIC_GA_MEASUREMENT_ID?: string;
+    }
+  }
 }

@@ -78,7 +78,6 @@ const PortfolioDownload = (_props: PortfolioDownloadProps) => {
             다운로드가 시작되지 않으면 다시 시도하세요.
           </Text>
         </a>
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href={HOME_PATH} {...stylex.props(styles.link)}>
           <Text kind="body-a2-regular" color={colors.contentGrayA2}>
             resume.taeyoon.xyz

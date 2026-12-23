@@ -13,7 +13,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { Particle } from "./classes";
 
-import type { ParticleField } from "./classes";
+import type { ParticleField, RGB } from "./classes";
 import type { GradientProps, CanvasConfig } from "./Gradient.type";
 
 const SPEED_CYCLE_MS = 7000;
@@ -75,9 +75,9 @@ const Gradient = ({ colors, blur, style, ...props }: GradientProps) => {
    *
    * @returns 그라데이션 색상
    */
-  function getColorMap(): number[][] {
+  function getColorMap(): RGB[] {
     // #RRGGBB를 두 자리씩 나누어 [r, g, b] 형태로 반환합니다.
-    return colors.map((color) => [1, 3, 5].map((start) => Number.parseInt(color.slice(start, start + 2), 16)));
+    return colors.map((color) => [1, 3, 5].map((start) => Number.parseInt(color.slice(start, start + 2), 16)) as RGB);
   }
 
   /**
@@ -169,7 +169,7 @@ const Gradient = ({ colors, blur, style, ...props }: GradientProps) => {
         Math.random() * canvasConfig.current.canvasHeight,
         Math.random() * (canvasConfig.current.maxRadius - canvasConfig.current.minRadius) +
           canvasConfig.current.minRadius,
-        colorMap[i % colorMap.length],
+        colorMap[i % colorMap.length] as RGB,
       );
 
       // 파티클을 배열에 저장합니다.
@@ -210,7 +210,7 @@ const Gradient = ({ colors, blur, style, ...props }: GradientProps) => {
       return;
     }
 
-    const durations = frameTimes.slice(1).map((time, index) => time - frameTimes[index]);
+    const durations = frameTimes.slice(1).map((time, index) => time - (frameTimes[index] as number));
     // 브라우저가 시각을 큰 단위로 반올림해 프레임 간격의 중앙값이 0이면 화면 주사율을 60Hz로 가정합니다.
     canvasConfig.current.frameDuration =
       durations.sort((a, b) => a - b)[Math.floor(FRAME_SAMPLE_COUNT / 2)] || 1000 / 60;
@@ -280,6 +280,8 @@ const Gradient = ({ colors, blur, style, ...props }: GradientProps) => {
 };
 
 /**
+ * ### 블러 가중치 반환
+ *
  * 모두 더하면 1이 되는 가우시안 블러의 가중치를 반환합니다.
  *
  * @returns 가운데 픽셀과 양옆 픽셀의 가중치
@@ -294,6 +296,8 @@ function getBlurWeights(): number[] {
 }
 
 /**
+ * ### 파티클을 그릴 영역 생성
+ *
  * 캔버스 크기를 지정한 배율로 줄여 파티클을 그릴 영역을 만듭니다.
  *
  * @param canvasWidth 화면에 보이는 캔버스의 너비입니다.
@@ -315,6 +319,8 @@ function createField(canvasWidth: number, canvasHeight: number, scale: number): 
 }
 
 /**
+ * ### ImageData 생성
+ *
  * 파티클을 그린 영역의 픽셀 데이터를 캔버스에 옮길 수 있도록 ImageData로 변환합니다.
  *
  * @param ctx 결과를 옮길 캔버스의 컨텍스트입니다.
@@ -327,16 +333,18 @@ function createImageData(ctx: CanvasRenderingContext2D, { pixels, width, height 
   for (let index = 0; index < pixels.length; index += 4) {
     const alpha = pixels[index + 3] || 1;
 
-    imageData.data[index] = pixels[index] / alpha;
-    imageData.data[index + 1] = pixels[index + 1] / alpha;
-    imageData.data[index + 2] = pixels[index + 2] / alpha;
-    imageData.data[index + 3] = pixels[index + 3] * 255;
+    imageData.data[index] = (pixels[index] as number) / alpha;
+    imageData.data[index + 1] = (pixels[index + 1] as number) / alpha;
+    imageData.data[index + 2] = (pixels[index + 2] as number) / alpha;
+    imageData.data[index + 3] = (pixels[index + 3] as number) * 255;
   }
 
   return imageData;
 }
 
 /**
+ * ### 블러 적용
+ *
  * 파티클을 그린 영역을 가로와 세로로 한 번씩 흐리게 만듭니다.
  *
  * @param field 흐리게 만들 영역입니다.
@@ -349,6 +357,8 @@ function blurField({ pixels, width, height }: ParticleField): void {
 }
 
 /**
+ * ### 한 줄 블러 적용
+ *
  * 한 줄의 픽셀에 가우시안 가중치를 적용해 흐리게 만듭니다.
  * CSS backdrop-filter처럼 가장자리 바깥은 안쪽 픽셀을 거울에 비춘 순서로 채웁니다.
  *
@@ -361,12 +371,12 @@ function blurField({ pixels, width, height }: ParticleField): void {
 function blurLine(pixels: Float32Array, start: number, step: number, length: number, line: Float32Array): void {
   for (let channel = start; channel < start + 4; channel++) {
     for (let i = 0; i < length + BLUR_RADIUS * 2; i++) {
-      line[i] = pixels[channel + getMirroredIndex(i - BLUR_RADIUS, length) * step];
+      line[i] = pixels[channel + getMirroredIndex(i - BLUR_RADIUS, length) * step] as number;
     }
 
     for (let i = 0; i < length; i++) {
       let sum = 0;
-      for (let j = 0; j < BLUR_WEIGHTS.length; j++) sum += line[i + j] * BLUR_WEIGHTS[j];
+      for (let j = 0; j < BLUR_WEIGHTS.length; j++) sum += (line[i + j] as number) * (BLUR_WEIGHTS[j] as number);
 
       pixels[channel + i * step] = sum;
     }
@@ -374,6 +384,8 @@ function blurLine(pixels: Float32Array, start: number, step: number, length: num
 }
 
 /**
+ * ### 대칭 인덱스 반환
+ *
  * 인덱스가 범위를 벗어나면 가장자리를 기준으로 대칭이 되는 범위 안의 인덱스를 구합니다.
  *
  * @param index 픽셀의 인덱스입니다.

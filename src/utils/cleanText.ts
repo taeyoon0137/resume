@@ -11,6 +11,8 @@ import * as hangul from "hangul-js";
 const cleanedTexts = new Map<string, string>();
 
 /**
+ * ### 검색용 텍스트 정제
+ *
  * 유연한 검색을 위해 텍스트를 정제합니다.
  * 한글/영문/숫자 외 문자와 악센트를 제거하고 소문자로 바꾼 뒤,
  * 자모를 분리하여 중간 검색이 가능하도록 합니다.
@@ -26,6 +28,8 @@ export function cleanText(text: string): string {
 }
 
 /**
+ * ### 텍스트 정제
+ *
  * 텍스트를 정제합니다.
  *
  * @param text 정제할 텍스트입니다.

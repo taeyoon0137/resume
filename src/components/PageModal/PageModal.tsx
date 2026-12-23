@@ -119,13 +119,13 @@ const PageModalInner = ({ children }: PageModalProps) => {
       if (event.key !== "Tab" || !container) return;
 
       const focusables = getFocusableElements(container);
-      if (focusables.length === 0) {
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (!first || !last) {
         event.preventDefault();
         return;
       }
 
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
       const active = document.activeElement;
 
       if (event.shiftKey && (active === first || !container.contains(active))) {
@@ -180,6 +180,8 @@ const PageModalInner = ({ children }: PageModalProps) => {
 };
 
 /**
+ * ### 포커스 가능 요소 반환
+ *
  * 컨테이너 내부의 포커스 가능 요소들을 반환합니다.
  * 비활성 요소나 tabIndex가 -1인 요소는 제외합니다.
  *

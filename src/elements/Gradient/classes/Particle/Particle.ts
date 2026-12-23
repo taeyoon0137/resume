@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type { IParticle, ParticleField } from "./Particle.type";
+import type { IParticle, ParticleField, RGB } from "./Particle.type";
 
 const MAX_PARTICLE_SPEED = 2;
 const RADIUS_WAVE_SPEED = 0.01;
@@ -17,7 +17,7 @@ const SOLID_RATIO = 0.01;
  * 그라디언트를 만들 각 입자의 클래스를 정의합니다.
  */
 class Particle implements IParticle {
-  constructor(x: number, y: number, radius: number, rgb: number[]) {
+  constructor(x: number, y: number, radius: number, rgb: RGB) {
     this.x = x;
     this.y = y;
     this.radius = radius;
@@ -83,6 +83,8 @@ class Particle implements IParticle {
 }
 
 /**
+ * ### 채도 혼합
+ *
  * 기존 픽셀의 색상과 명도는 유지하고 새로 겹치는 색의 채도만 적용합니다.
  * 캔버스의 globalCompositeOperation을 "saturation"으로 설정했을 때와 같은 결과입니다.
  *
@@ -93,11 +95,11 @@ class Particle implements IParticle {
  * @param rgb 새로운 색입니다.
  * @param alpha 새로운 색의 불투명도입니다.
  */
-function blendSaturation(pixels: Float32Array, index: number, rgb: number[], alpha: number): void {
-  const backdropAlpha = pixels[index + 3];
-  const red = pixels[index] / (backdropAlpha || 1);
-  const green = pixels[index + 1] / (backdropAlpha || 1);
-  const blue = pixels[index + 2] / (backdropAlpha || 1);
+function blendSaturation(pixels: Float32Array, index: number, rgb: RGB, alpha: number): void {
+  const backdropAlpha = pixels[index + 3] as number;
+  const red = (pixels[index] as number) / (backdropAlpha || 1);
+  const green = (pixels[index + 1] as number) / (backdropAlpha || 1);
+  const blue = (pixels[index + 2] as number) / (backdropAlpha || 1);
 
   // 채도를 새로운 색에 맞추되, 명도는 그대로 둡니다.
   const luminosity = 0.3 * red + 0.59 * green + 0.11 * blue;
@@ -110,9 +112,9 @@ function blendSaturation(pixels: Float32Array, index: number, rgb: number[], alp
   if (luminosity + (min - luminosity) * scale < 0) scale = luminosity / (luminosity - min);
   if (luminosity + (max - luminosity) * scale > 255) scale = (255 - luminosity) / (max - luminosity);
 
-  pixels[index] = blendChannel(pixels[index], luminosity + (red - luminosity) * scale, rgb[0]);
-  pixels[index + 1] = blendChannel(pixels[index + 1], luminosity + (green - luminosity) * scale, rgb[1]);
-  pixels[index + 2] = blendChannel(pixels[index + 2], luminosity + (blue - luminosity) * scale, rgb[2]);
+  pixels[index] = blendChannel(pixels[index] as number, luminosity + (red - luminosity) * scale, rgb[0]);
+  pixels[index + 1] = blendChannel(pixels[index + 1] as number, luminosity + (green - luminosity) * scale, rgb[1]);
+  pixels[index + 2] = blendChannel(pixels[index + 2] as number, luminosity + (blue - luminosity) * scale, rgb[2]);
   pixels[index + 3] = backdropAlpha + alpha * (1 - backdropAlpha);
 
   function blendChannel(backdrop: number, blended: number, source: number): number {
