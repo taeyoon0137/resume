@@ -125,6 +125,7 @@ resume
 ├── scripts/
 │   ├── download_validate.mjs   # 다운로드 파일 검증 명령
 │   ├── readme_update.sh        # README 생성 명령
+│   ├── svg_loader.mjs          # SVG를 React 컴포넌트로 변환하는 webpack 로더
 │   └── mise_yarn.sh            # Vercel용 Mise 설치 및 Yarn 실행 명령
 ├── @types/                     # 전역 타입 선언
 ├── AGENTS.md                   # 작업 지침

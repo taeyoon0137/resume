@@ -67,7 +67,7 @@
 - 린트, 포맷, 타입 검사 규칙은 `@taeyoon0137/configs`를 확장해서 사용합니다. `biome.json`과 `tsconfig.json`에는 이 프로젝트에만 필요한 설정을 둡니다.
 - 콘텐츠 수정은 가능하면 `src/contents/content.data.ts`와 관련 타입을 먼저 확인합니다.
 - UI 변경은 `src/screens`, `src/components`, `src/elements`, `src/styles`의 기존 책임 분리를 따릅니다.
-- SVG를 React 컴포넌트로 가져오는 경로는 `next.config.mjs`의 `@svgr/webpack` 설정을 고려합니다.
+- SVG 파일은 `scripts/svg_loader.mjs`가 React 컴포넌트로 변환합니다. 로더는 파일 내용을 그대로 사용하므로 새 SVG는 최적화하고 `id`가 다른 아이콘과 겹치지 않는지 확인한 뒤 추가합니다.
 - secret, token, credential, 비공개 운영 URL을 저장소에 기록하지 않습니다.
 - `.env*.local`, `.vercel`, `node_modules`, `.next` 같은 로컬 생성물은 커밋 대상으로 보지 않습니다.
 - 새 컴포넌트, 유틸리티, 타입, 문서 구조를 만들기 전에 같은 역할의 기존 항목을 먼저 검색합니다.
