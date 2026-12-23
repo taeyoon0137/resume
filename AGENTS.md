@@ -152,29 +152,24 @@ Mise가 `mise.toml`에 고정된 Node.js 26.15.1과 Yarn 4.19.0을 선택합니�
 - README에는 확인된 사실만 씁니다. 확인하지 않은 배포, 운영, 품질 보증 절차를 README에 추가하지 않습니다.
 - secret, token, credential, 비공개 내부 URL은 README와 README 원본에 기록하지 않습니다.
 
-## 커밋 원칙
+## 브랜치와 커밋
 
-- 사용자가 커밋을 요청한 경우에만 커밋합니다.
-- 커밋 전에 `git status --short`와 diff를 확인합니다.
-- unrelated change는 함께 stage하지 않습니다.
+- 사용자가 요청한 경우에만 커밋, push, PR 생성과 병합을 합니다.
+- 커밋 전에 `git status --short`와 diff를 확인하고, 관련 없는 변경은 함께 stage하지 않습니다.
 - 같은 파일에 사용자 변경과 작업 변경이 섞여 있으면 필요한 hunk만 선별합니다.
-- 이 저장소에서 사용자가 "커밋하고 푸시"라고 요청하면 `main`과 `develop` 브랜치 모두에 같은 커밋을 반영하고 `origin/main`, `origin/develop`에 푸시합니다.
-- `main`과 `develop`이 같은 기반이면 한 브랜치에서 커밋한 뒤 다른 브랜치를 fast-forward로 맞춥니다. fast-forward가 불가능하면 임의로 merge/rebase 하지 않고 상태를 보고합니다.
-- 커밋 메시지는 아래 Prefix를 사용하고, 본문은 한국어로 작성합니다.
-  - 기능 추가: `Feat: ...`
-  - 문서 갱신: `Docs: ...`
-  - 이름/구조 정리: `Refactor: ...`
-  - 버그 수정: `Fix: ...`
-  - 설정 변경: `Chore: ...`
-  - 테스트 추가/수정: `Test: ...`
+- `develop`이 기본 브랜치입니다. `<type>/<주제>` 브랜치를 `develop`에서 만들고 PR을 squash로 병합합니다. type은 `feat`, `fix`, `refactor`, `test`, `docs`, `chore` 중 하나이고 주제는 영문 소문자와 숫자를 하이픈으로 잇습니다. 예: `feat/project-filter`
+- `main`은 마지막으로 릴리스한 `develop`의 커밋입니다. Release workflow만 옮기며, `main`에 직접 push하거나 `main`으로 PR을 열지 않습니다.
+- PR 하나에는 결정 하나만 담습니다. PR 제목과 본문은 squash 커밋 메시지가 되므로 영어로 씁니다. `Co-Authored-By`, `Signed-off-by`, 도구의 생성 표기가 있으면 `Policy` 검사가 실패합니다.
+- PR 제목과 커밋 메시지는 `Feat: Add project filter`처럼 type과 설명을 모두 대문자로 시작합니다. type은 `Feat`, `Fix`, `Refactor`, `Test`, `Docs`, `Chore`, `Task`입니다.
+- `Policy` 검사가 PR의 대상 브랜치, 브랜치 이름, 제목, 본문을 확인합니다. 전체 규칙은 [브랜치와 릴리스](https://github.com/taeyoon0137/configs/blob/main/docs/WORKFLOW.md)를 따릅니다.
 
 ## 배포와 운영 반영
 
-- 이 저장소는 Git 푸시 후 Vercel Git 연동으로 자동 배포됩니다.
-- 릴리즈할 변경에는 `yarn changeset`으로 changeset을 추가합니다.
-- changeset이 포함된 커밋이 `main`에 직접 반영되면 `.github/workflows/release.yml`이 별도 PR 없이 버전 커밋과 태그를 같은 `main` 트리에 추가하고 GitHub Release를 발행합니다. npm publish는 실행하지 않습니다.
-- `main` 커밋에 changeset이 없으면 새 버전과 태그를 만들지 않습니다. 이전 실행에서 태그만 반영되고 GitHub Release 발행이 실패한 경우에만 해당 Release를 복구합니다.
-- 사용자가 커밋/푸시와 함께 배포를 요청하면, `main`과 `develop` 푸시를 수행해 Vercel 자동 배포를 트리거합니다.
+- Vercel은 `main`을 프로덕션으로, 나머지 브랜치를 Preview로 자동 배포합니다. `develop`에 병합해도 운영 사이트는 바뀌지 않습니다.
+- 사용자가 배포를 요청하면 PR을 `develop`에 병합한 뒤 `gh workflow run release.yml --ref develop`을 실행합니다. Release workflow가 검사를 다시 통과한 커밋까지 `main`을 fast-forward하면 운영에 배포됩니다.
+- 버전을 올릴 변경에는 `yarn changeset`으로 changeset을 추가합니다. 요약은 버전 PR의 본문이 되므로 영어로 씁니다. 빈 changeset은 릴리스를 막으므로 만들지 않습니다.
+- changeset이 `develop`에 병합되면 Version workflow가 `Chore: Version packages` PR을 열거나 갱신합니다. 이 PR을 병합하고 Release workflow를 실행하면 태그와 GitHub Release도 만들어집니다. npm publish는 실행하지 않습니다.
+- changeset이 남아 있으면 Release workflow는 `main`을 옮기지 않고 실패합니다. changeset 없이 실행하면 새 버전 없이 배포만 합니다.
 - 별도 요청이 없으면 Vercel CLI 배포를 추가로 실행하지 않습니다.
 - 도메인, Vercel 프로젝트 설정, 운영 캐시 초기화 같은 작업은 사용자가 명시적으로 요청하고 필요한 권한과 절차가 확인된 경우에만 수행합니다.
 - 운영 반영을 했다고 보고하려면 실제 실행한 명령, 대상, 결과를 함께 적습니다.
