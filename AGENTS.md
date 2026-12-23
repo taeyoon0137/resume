@@ -116,6 +116,7 @@ Mise가 `mise.toml`에 고정된 Node.js 26.15.1과 Yarn 4.19.0을 선택합니�
 2026-08-25 의존성 보안 조치에서는 GitHub Dependabot 취약점을 패치 버전으로 갱신하고, 폐기된 `@stylexjs/nextjs-plugin`을 공식 `@stylexjs/postcss-plugin` 경로로 교체했습니다.
 
 - `@stylexjs/nextjs-plugin`과 취약한 PostCSS 버전을 강제하던 기존 `resolutions`는 다시 추가하지 않습니다. StyleX는 `babel.config.js`, `postcss.config.js`, 전역 CSS의 `@stylex` 지시문을 함께 유지합니다.
+- `remark-cli`와 `remark-validate-links`가 사용하는 `unified-engine` 11에는 취약한 `glob`과 `minimatch`가 포함됩니다. 두 패키지가 12를 사용할 때까지 `resolutions`에서 `unified-args`와 `unified-engine`을 12로 지정합니다.
 
 ## 툴체인 운영
 
